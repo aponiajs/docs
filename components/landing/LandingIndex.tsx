@@ -8,7 +8,7 @@ const entries = [
   { href: '/docs/essentials', title: 'Core concepts', description: 'Modules, providers, enhancers, routing, and validation.' },
   { href: '/docs/platforms/adapters', title: 'Platforms & adapters', description: 'Run on Elysia, Hono, H3, Nitro, or Serverless hosts.' },
   { href: '/docs/compare', title: 'Compare frameworks', description: 'How Aponia compares with Bun and Node.js frameworks.' },
-  { href: '/docs/benchmark', title: 'Benchmark archive', description: 'Protocols, results, and versions for recorded runs.' },
+  { href: '/docs/benchmark', title: 'HTTP benchmarks', description: 'Throughput, latency, startup, and memory across 22 framework runs.' },
   { href: siteConfig.repository, title: 'Source code', description: 'Packages, tests, and examples on GitHub.' },
 ];
 

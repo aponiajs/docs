@@ -15,6 +15,7 @@
     "deploy": "bun scripts/require-site-url.mjs && bun run build && bun run seo:check && bunx vercel deploy --prod"
   },
   "dependencies": {
+    "apexcharts": "^8.10.0",
     "cnfast": "^0.0.8",
     "fumadocs-core": "16.12.1",
     "fumadocs-mdx": "15.2.0",
@@ -23,6 +24,7 @@
     "motion": "^12.42.2",
     "next": "16.2.11",
     "react": "^19.2.8",
+    "react-apexcharts": "^2.2.1",
     "react-dom": "^19.2.8",
     "zod": "4.4.3"
   },
