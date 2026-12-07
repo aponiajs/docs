@@ -10,16 +10,14 @@ export function GET() {
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#ffffff',
+    background_color: '#f5f5f3',
+    theme_color: '#f4f4f2',
     lang: siteConfig.language,
-    icons: [
-      {
-        src: siteConfig.logo,
-        sizes: '1024x1024',
-        type: 'image/png',
-        purpose: 'any',
-      },
-    ],
+    icons: [192, 512].map((size) => ({
+      src: `/brand/aponiajs-${size}.png`,
+      sizes: `${size}x${size}`,
+      type: 'image/png',
+      purpose: 'any',
+    })),
   });
 }

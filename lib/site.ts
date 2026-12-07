@@ -1,20 +1,22 @@
+import { brand } from './brand';
+
 const configuredSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? process.env.CF_PAGES_URL;
 
 const siteUrl = new URL(configuredSiteUrl ?? 'http://localhost:3000');
 const socialImage =
-  process.env.NEXT_PUBLIC_OG_IMAGE ?? '/og/docs/image.png';
+  process.env.NEXT_PUBLIC_OG_IMAGE ?? '/og/home.png';
 
 export const siteConfig = {
-  name: 'AponiaJS',
+  name: brand.name,
   title: 'AponiaJS | Modular TypeScript framework for Bun',
   description:
-    'Modular TypeScript framework for Bun. Modules, controllers, decorators, and constructor injection, with providers resolved at startup and routes registered on a single server instance.',
+    'Modular TypeScript framework for Bun. Modules, controllers, decorators, and constructor injection across Elysia, Hono, H3, Nitro, and Serverless adapters.',
   shortDescription:
-    'Modular TypeScript framework for Bun: modules, controllers, decorators, dependency injection, schema validation, and CLI schematics.',
+    'Modular TypeScript framework for Bun with Elysia, Hono, H3, Nitro, and Serverless adapters, enhancers, validation, and CLI schematics.',
   url: siteUrl.toString().replace(/\/$/, ''),
   socialImage,
-  logo: '/brand/aponiajs-mark.png',
+  logo: brand.mark,
   language: 'en',
   locale: 'en_US',
   repository: 'https://github.com/aponiajs/aponiajs',
@@ -41,7 +43,11 @@ export const siteConfig = {
     'Bun CLI schematics',
     'Nest-inspired TypeScript framework',
     'singleton provider container',
-    'Elysia framework',
+    'Elysia adapter',
+    'Hono adapter',
+    'H3 adapter',
+    'Nitro adapter',
+    'Serverless adapter',
     'RFC 9457 Problem Details',
     'WebSocket gateway TypeScript',
     'NestJS alternative',

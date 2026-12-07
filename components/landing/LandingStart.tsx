@@ -1,34 +1,21 @@
 import Link from 'next/link';
-
+import { ArrowRight } from 'lucide-react';
+import { sectionHeading, sectionInset, textLink } from '@/lib/ui';
 import { CreateProjectCommand } from './CreateProjectCommand';
 
 export function LandingStart() {
   return (
-    <section
-      id="start"
-      className="grid justify-items-start gap-5 md:gap-8"
-      aria-labelledby="start-title"
-    >
-      <p className="mono-tag">
-        <b>05</b> Start
-      </p>
-      <h2
-        id="start-title"
-        className="text-[clamp(2.75rem,8vw,7rem)] leading-[0.88] tracking-[-0.06em]"
-      >
-        One command.
-      </h2>
-      <CreateProjectCommand />
-      <p className="max-w-[52ch] text-[0.88rem] leading-[1.6] text-ink-faint">
-        Module graph, a controller, and a test. Serves on Bun.{' '}
-        <Link
-          href="/docs"
-          className="border-b border-ink-faint text-ink transition-colors duration-150 hover:border-ink"
-        >
-          Docs
-        </Link>{' '}
-        for the rest.
-      </p>
+    <section id="start" aria-labelledby="start-title" className={`${sectionInset} grid justify-items-center gap-5 bg-linear-to-b from-blue-wash/30 to-paper py-10 text-center md:py-16 dark:from-night-panel/60 dark:to-night`}>
+      <div>
+        <h2 id="start-title" className={sectionHeading}>Scaffold a Bun API</h2>
+        <p className="mx-auto mt-2 max-w-[46ch] text-pretty">Generate a project with a module, a controller, and a test.</p>
+      </div>
+      <div className="grid w-full min-w-0 max-w-[24rem] gap-2 text-left">
+        <CreateProjectCommand />
+        <Link href="/docs" className={`${textLink} inline-flex min-h-8 items-center justify-self-center gap-1.5 text-sm`}>
+          Browse the documentation <ArrowRight aria-hidden="true" className="size-3.5" />
+        </Link>
+      </div>
     </section>
   );
 }

@@ -5,8 +5,10 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
+  PageBreadcrumb,
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
+import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
@@ -51,6 +53,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const markdownUrl = getPageMarkdownUrl(page).url;
   const imageUrl = getPageImageUrl(page).url;
   const faq = page.data.faq;
+  const toc = faq?.length
+    ? [
+        ...page.data.toc,
+        { title: 'Frequently asked questions', url: '#faq', depth: 2 },
+      ]
+    : page.data.toc;
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -105,36 +113,51 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   return (
     <DocsPage
-      toc={
-        faq?.length
-          ? [
-              ...page.data.toc,
-              { title: 'Frequently asked questions', url: '#faq', depth: 2 },
-            ]
-          : page.data.toc
-      }
+      toc={toc}
       full={page.data.full}
-      className="aponia-docs-page"
+      id="main-content"
+      role="main"
+      tabIndex={-1}
+      className="min-w-0 max-w-[calc(var(--spacing-docs-reading)+2*var(--docs-gutter)+var(--docs-end-inset,0px))]! gap-3 ps-(--docs-gutter)! pe-[calc(var(--docs-gutter)+var(--docs-end-inset,0px))]! pt-4! pb-10 [--docs-gutter:--spacing(4)] focus:outline-none sm:gap-4 min-[781px]:pt-8! min-[781px]:[--docs-gutter:--spacing(6)] xl:[--docs-gutter:--spacing(8)] xl:[--docs-end-inset:--spacing(12)]"
+      breadcrumb={{ enabled: false }}
+      tableOfContent={{
+        container: {
+          role: 'navigation',
+          'aria-labelledby': 'toc-title',
+          className: 'top-(--fd-header-height)! hidden! h-[calc(100dvh-var(--fd-header-height))]! w-docs-outline! self-start border-l border-fd-border px-4 pt-8 min-[1201px]:flex! [&_h3]:font-mono [&_h3]:text-caption [&_h3_svg]:hidden',
+        },
+        list: { className: '[&_a]:text-[0.8125rem]' },
+      }}
+      tableOfContentPopover={{ enabled: false }}
+      footer={{ className: 'mt-5 border-t border-fd-border pt-5 [&>a]:rounded-control [&>a]:bg-fd-card [&>a]:p-3 [&>a:hover]:bg-fd-accent' }}
     >
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
-      <DocsTitle className="aponia-docs-title">{page.data.title}</DocsTitle>
-      <DocsDescription className="aponia-docs-description">
-        {page.data.description}
-      </DocsDescription>
-      <div className="aponia-docs-actions">
-        <MarkdownCopyButton
-          markdownUrl={markdownUrl}
-          className="aponia-docs-action"
-        />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
-          className="aponia-docs-action"
-        />
-      </div>
-      <DocsBody className="aponia-docs-body">
+      <header className="grid gap-2.5 border-b border-fd-border pb-4 sm:pb-5">
+        <div className="flex flex-col items-start gap-2 min-[781px]:flex-row min-[781px]:items-center min-[781px]:justify-between">
+          <DocsTitle className="min-w-0 font-serif text-[2.125rem]/[1.2] font-normal tracking-[-0.02em] text-balance wrap-anywhere text-fd-primary">
+            {page.data.title}
+          </DocsTitle>
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5 [&>button]:h-8 [&>button]:rounded-control [&>button]:border-fd-border [&>button]:bg-fd-card [&>button]:px-2 [&>button]:text-xs [&>button:hover]:bg-fd-accent">
+            <MarkdownCopyButton markdownUrl={markdownUrl} aria-label="Copy page as Markdown" />
+            <ViewOptionsPopover
+              markdownUrl={markdownUrl}
+              githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
+            />
+          </div>
+        </div>
+        <DocsDescription className="mb-0 max-w-[60ch] text-base leading-6 text-pretty text-fd-muted-foreground">
+          {page.data.description}
+        </DocsDescription>
+        <PageBreadcrumb role="navigation" aria-label="Breadcrumb" className="text-xs [&_a:hover]:text-fd-primary" />
+      </header>
+      {toc.length > 0 && (
+        <InlineTOC items={toc} className={`rounded-control text-sm ${page.data.full ? '' : 'min-[1201px]:hidden'}`}>
+          On this page
+        </InlineTOC>
+      )}
+      <DocsBody className="min-w-0 text-base leading-[1.625] text-fd-foreground [&_:is(h2,h3,h4,h5,h6)[id]]:scroll-mt-0 [&_:is(h2,h3,h4)]:font-serif [&_:is(h2,h3,h4)]:leading-tight [&_:is(h2,h3,h4)]:font-normal [&_:is(h2,h3,h4)]:text-title dark:[&_:is(h2,h3,h4)]:text-night-title [&_h2]:text-2xl [&_h2[id]]:border-b [&_h2[id]]:border-fd-border [&_h2[id]]:pb-2 [&_h3]:text-[1.35rem] [&_h4]:text-lg [&_:is(h2,h3,h4)_button:focus-visible]:opacity-100 [&_a:not([data-card])]:text-fd-primary [&_a:not([data-card])]:decoration-fd-primary/20 [&_a:not([data-card]):hover]:decoration-fd-primary/80 [&_:is(table,code,pre,kbd)]:tabular-nums [&_figure.shiki]:rounded-control [&_figure.shiki]:border-fd-border [&_figure.shiki]:shadow-none [&_table]:text-sm [&_th]:bg-fd-muted [&_th]:font-mono [&_th]:text-xs [&_th]:whitespace-nowrap">
         <MDX
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths

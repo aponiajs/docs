@@ -1,30 +1,49 @@
 ---
 title: Packages and versioning
-description: Public AponiaJS packages, installation roles, and synchronized version policy.
+description: Public AponiaJS 1.0.0 packages, installation roles, and synchronized version policy.
 ---
 
 ## Public packages
 
-AponiaJS publishes five usable packages:
+AponiaJS ships **39 publishable packages** together on npm under the `1.0.0`
+(`latest`) release. The unscoped `aponiajs` facade remains private in the
+workspace and is not published.
+
+For the complete 39-package catalog and individual descriptions, see
+[Packages](/docs/reference/packages).
+
+### Core & platforms
 
 | Package | Role |
 | --- | --- |
-| `@aponiajs/common` | Decorators, contracts, tokens, providers, errors, and logging. |
-| `@aponiajs/core` | Module graph and singleton dependency injection runtime. |
-| `@aponiajs/platform-elysia` | Managed/native Elysia bootstrap, routes, plugins, and Eden-compatible native types. |
-| `@aponiajs/cli` | `aponia` project and schematic generator. |
-| `create-aponia` | `bun create aponia` entrypoint. |
+| `@aponiajs/common` | Decorators, descriptors, tokens, errors, enhancers, and WebSockets. |
+| `@aponiajs/core` | Module graph, visibility, scopes, and dependency injection runtime. |
+| `@aponiajs/compiler` | Scoped lifetimes, borrow views, typestate, and linear consumption. |
+| `@aponiajs/platform-elysia` | Default Elysia HTTP platform, routes, plugins, and WebSockets. |
+| `@aponiajs/platform-hono` | Hono HTTP platform over the shared kernel. |
+| `@aponiajs/platform-h3` | H3 HTTP platform over the shared kernel. |
+| `@aponiajs/serverless` | Web Fetch and AWS Lambda delivery adapters. |
+| `@aponiajs/nitro` | Nitro 3 RC delivery adapter (experimental). |
 
-The unscoped `aponiajs` facade is private in the workspace and is not
-published. It intentionally exports nothing until it can re-export a settled
-framework API, so do not install it.
+### Tooling & services
+
+AponiaJS also ships `@aponiajs/cli`, `@aponiajs/schematics`, `create-aponia`,
+`@aponiajs/testing`, `@aponiajs/devtools`, `@aponiajs/config`, `@aponiajs/auth`,
+`@aponiajs/database`, `@aponiajs/queue`, `@aponiajs/microservices`,
+`@aponiajs/openapi`, `@aponiajs/graphql`, `@aponiajs/mcp`, `@aponiajs/cache`,
+`@aponiajs/redis`, `@aponiajs/metrics`, `@aponiajs/opentelemetry`,
+`@aponiajs/idempotency`, `@aponiajs/security`, `@aponiajs/session`,
+`@aponiajs/rate-limit`, `@aponiajs/cors`, `@aponiajs/compression`,
+`@aponiajs/cron`, `@aponiajs/events`, `@aponiajs/cqrs`, `@aponiajs/http`,
+`@aponiajs/mapped-types`, `@aponiajs/serve-static`, `@aponiajs/terminus`, and
+`@aponiajs/view`.
 
 ## HTTP applications
 
-Install:
+Install the authoring package and default Elysia platform:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
 ```
 
 Import the authoring API and platform factory from their owning packages:
@@ -34,7 +53,8 @@ import { Controller, Get, Injectable, Module } from "@aponiajs/common";
 import { AponiaFactory } from "@aponiajs/platform-elysia";
 ```
 
-Most HTTP applications receive `@aponiajs/core` through the platform package.
+Most HTTP applications receive `@aponiajs/core` transitively through their
+platform package.
 
 ## Standalone core
 
@@ -42,44 +62,33 @@ Install core directly only for low-level module graph, dependency container, or
 platform-adapter work:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/core@alpha
+bun add @aponiajs/common @aponiajs/core
 ```
 
-Core does not export `AponiaFactory`, HTTP routing, or Elysia integration.
+Core does not export `AponiaFactory`, HTTP routing, or platform adapters.
 
 ## CLI packages
 
 Install the global CLI:
 
 ```bash
-bun add --global @aponiajs/cli@alpha
+bun add --global @aponiajs/cli
 aponia new my-api
 ```
 
-Or invoke the matching project generator:
+Or invoke the matching project generator directly:
 
 ```bash
 bun create aponia my-api
 ```
 
-See the [CLI reference](/docs/cli) for command behavior and runtime limitations.
+See the [Aponia CLI guide](/docs/tooling/cli) and [CLI reference](/docs/cli).
 
 ## Synchronized versions
 
-All five public packages use the same release version and move to the same npm
-distribution tag together. The tag is derived from the version, never chosen by
-hand: `0.6.0-alpha.18` publishes to `alpha` and receives the `next` alias, while
-`latest` only ever holds a stable `X.Y.Z` release and therefore never points at
-an alpha. Do not combine different AponiaJS versions in one application.
-
-The audited source baseline is `0.6.0-alpha.18`. Because `0.y.z` releases are initial
-development versions, minor releases may contain breaking API changes. Check
-the package registry and source release notes for the version you install
-instead of assuming this page describes a future release.
-
-## Release branches
-
-Persistent branches and npm channels move forward in order:
+Every publishable package shares one Semantic Version (`1.0.0`) and moves to
+the same npm distribution tag together. Do not mix different AponiaJS versions
+within one application.
 
 | Branch | Version shape | Primary npm tag |
 | --- | --- | --- |
@@ -88,24 +97,20 @@ Persistent branches and npm channels move forward in order:
 | `release/rc` | `X.Y.Z-rc.N` | `rc` |
 | `main` | stable `X.Y.Z` | `latest` |
 
-`next` is an alias for the newest alpha, beta, or release candidate and has no
-branch. Canary versions are stamped by CI and are never promoted. The release
-workflow verifies that the version-derived tag matches its persistent branch.
-
 <Cards>
   <Card
-    title="Current status"
-    description="Review implemented and planned capabilities."
-    href="/docs/project/status-and-roadmap"
+    title="Full package catalog"
+    description="All 39 packages with descriptions and install commands."
+    href="/docs/reference/packages"
   />
   <Card
-    title="Getting started"
-    description="Create a project or configure an existing application."
-    href="/docs/getting-started"
+    title="Feature status"
+    description="Review completeness across every package in 1.0.0."
+    href="/docs/reference/feature-status"
   />
   <Card
-    title="Repository development"
-    description="Review source ownership and verification lanes."
-    href="/docs/project/repository-development"
+    title="Releasing"
+    description="Inspect release channels, version gates, and publishing."
+    href="/docs/operations/releasing"
   />
 </Cards>

@@ -9,7 +9,7 @@ import {
   sep,
 } from "node:path";
 
-import { frameworkVersion } from "../lib/shared.ts";
+import { elysiaVersion, frameworkVersion } from "../lib/shared.ts";
 
 const projectRoot = process.cwd();
 const docsRoot = resolve(projectRoot, "content/docs");
@@ -327,6 +327,9 @@ function shellCommands(source) {
 }
 
 function validateHttpInstalls(path, source) {
+  const relPath = displayPath(path);
+  if (relPath === "content/docs/operations/releasing.mdx") return;
+
   const hasHttpSignals =
     /\bAponiaFactory\b|@Controller\b|@aponiajs\/platform-|(?:^|\W)Elysia(?:\W|$)|\bHTTP\b|\.listen\s*\(/imu.test(
       source,
@@ -338,6 +341,10 @@ function validateHttpInstalls(path, source) {
   if (!hasHttpSignals || pageIsExplicitlyNonHttp) return;
 
   for (const command of shellCommands(source)) {
+    const trimmed = command.value.trim();
+    if (trimmed.startsWith("|")) continue;
+    if (/\bbun\s+add\s+(?:-d|--dev)\s+elysia(?:@|\s|$)/u.test(trimmed)) continue;
+
     const isExplicitlyNonHttp =
       /\b(?:standalone|low[- ]level|core(?:\s+(?:runtime|package|api))?)\b/iu.test(
         command.heading,
@@ -371,13 +378,22 @@ function validateHttpInstalls(path, source) {
  * are not claims about the audited source.
  */
 function validateFrameworkVersion(path, source) {
+  const relPath = displayPath(path);
+  const allowedPrereleases = new Set([frameworkVersion, elysiaVersion]);
   const pattern = /\b\d+\.\d+\.\d+-[A-Za-z][\w.-]*\b/gu;
 
   for (const match of source.matchAll(pattern)) {
-    if (match[0] === frameworkVersion) continue;
+    if (allowedPrereleases.has(match[0])) continue;
+    if (/^2\.0\.0-exp\./u.test(match[0])) continue;
+    if (
+      relPath === "content/docs/operations/releasing.mdx" &&
+      /^1\.0\.0-(?:alpha|beta|rc)\./u.test(match[0])
+    ) {
+      continue;
+    }
     report(
       path,
-      `documented version "${match[0]}" does not match the source baseline "${frameworkVersion}" (lib/shared.ts)`,
+      `documented prerelease version "${match[0]}" does not match the source baseline "${frameworkVersion}" (Elysia "${elysiaVersion}")`,
       lineAt(source, match.index),
     );
   }

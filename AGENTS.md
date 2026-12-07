@@ -19,16 +19,14 @@ pure CSS. All styling is authored as Tailwind CSS utilities in the component.**
 
 - New markup is styled with utility classes on the element. Do not invent a
   bespoke class name and back it with a rule in a `.css` file.
-- Do not create new `.css` files. `app/global.css` and `app/(home)/landing.css`
-  are the only stylesheets in the repository.
+- Put site styles in component utilities. `app/global.css` defines shared tokens and Fumadocs theme values. The preview build compiles Tailwind from the same entry.
 - Anything CSS can do, an arbitrary-property utility can do:
   `[counter-increment:row]`, `before:[content:counter(row)]`,
   `[mask-image:linear-gradient(...)]`, `supports-[backdrop-filter]:...`. Reach
   for those before reaching for a stylesheet.
 - Design tokens are declared once in the `@theme` block of `app/global.css` and
-  consumed as `bg-stock`, `text-ink-faint`, `border-rule`, `font-mark`,
-  `ease-editorial`. Do not restate a colour, font, or easing curve as a raw
-  value in markup or CSS.
+  consumed as `bg-paper`, `text-muted-copy`, `border-rule`, `font-serif`,
+  and `ease-drawer`. Reuse those tokens for colors, fonts, and easing.
 - Raw CSS is permitted only where Tailwind has no expression: `@font-face`
   declarations, the `@theme` token block, `--color-fd-*` overrides that fumadocs
   reads directly, and `@keyframes` bodies. Every one of those lives in

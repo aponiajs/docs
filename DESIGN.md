@@ -1,373 +1,155 @@
-# monopo saigon — Style Reference
-> Liquid iridescence behind editorial silence — a monochrome editorial gallery floating on molten light.
-
-**Theme:** light
-
-Monopo Saigon runs on radical monochrome discipline: pure black and white with whisper-thin grays, wrapped around massive Roobert typography that breathes across full-bleed canvases. The signature contrast lives between austere editorial restraint (sharp 0px corners on navigation and text links, generous whitespace, 4px-based rhythm) and a single expressive gesture — full-pill 75px-radius buttons that float like liquid over imagery. Hero environments lean into iridescent, fluid, chromatic atmospheres (greens dissolving into amber into deep oxblood) while the interface itself never picks up a hue, creating the feeling of a black-and-white editorial gallery floating on a river of liquid light. Type sets the temperature: weight 300 at 78px whispers, weight 400 at 225px fills the viewport, and weight 400 at 11px labels everything else with confident minimalism. Motion is expressive but patient — cubic-bezier(0.19, 1, 0.22, 1) ease curves stretching up to 1.25s transform transitions, letting elements glide rather than snap.
-
-## Tokens — Colors
-
-| Name | Value | Token | Role |
-|------|-------|-------|------|
-| Obsidian | `#000000` | `--color-obsidian` | Primary text, SVG strokes, overlay fills — pure black carries all foreground information and graphic marks |
-| Paper | `#ffffff` | `--color-paper` | Light text on dark surfaces, inverse labels, and high-contrast captions. Do not promote it to the primary CTA color |
-| Inkstone | `#181818` | `--color-inkstone` | Footer body copy and secondary headings — softened black for long-form reading blocks |
-| Felt Gray | `#6d6d6d` | `--color-felt-gray` | Muted helper text, address blocks, legal copy — quiet annotations that recede without disappearing |
-| Slate Pill | `#636363` | `--color-slate-pill` | Filled neutral button background — the only solid fill used for actions like Accept |
-| Ash Mist | `#9a9a9a` | `--color-ash-mist` | Mid-tone neutral for disabled or low-contrast surfaces in the surface stack |
-| Pewter | `#808080` | `--color-pewter` | Secondary mid-tone neutral for hover or muted state layers |
-| Iridescent Fade | `linear-gradient(90deg, rgb(160, 224, 171), rgb(255, 172, 46) 50%, rgb(165, 45, 37))` | `--color-iridescent-fade` | Chromatic accent appearing only inside the hero gradient wash — molten oxblood anchor of the iridescent atmosphere, not used in interface controls |
-
-## Tokens — Typography
-
-### Roobert — Primary typeface across all interface text, navigation, hero headlines, body, lists, and footers. The custom sans carries geometric clarity with humanist warmth; its wide weight range (300 whisper through 600 anchor) lets the system breathe from monumental 225px headlines down to 11px labels · `--font-roobert`
-- **Substitute:** Inter or Söhne — both share Roobert's geometric-humanist balance and clean aperture
-- **Weights:** 300, 400, 600
-- **Sizes:** 11px, 12px, 16px, 18px, 29px, 30px, 39px, 45px, 54px, 78px, 94px, 225px
-- **Line height:** 0.70–2.34 (tight 0.70–0.76 on display sizes, generous 1.58 on body)
-- **Role:** Primary typeface across all interface text, navigation, hero headlines, body, lists, and footers. The custom sans carries geometric clarity with humanist warmth; its wide weight range (300 whisper through 600 anchor) lets the system breathe from monumental 225px headlines down to 11px labels
-
-### Raleway — Reserved for specific heading contexts where a slightly more elegant, narrower sans introduces contrast — appears sparingly as a counterpoint to Roobert's bolder presence · `--font-raleway`
-- **Substitute:** Montserrat or Jost
-- **Weights:** 400
-- **Sizes:** 54px
-- **Line height:** 1.39
-- **Role:** Reserved for specific heading contexts where a slightly more elegant, narrower sans introduces contrast — appears sparingly as a counterpoint to Roobert's bolder presence
-
-### system-ui — Micro UI labels, cookie banner body, fine print — browser default fallback ensuring legibility at the smallest scale without committing to a custom face · `--font-system-ui`
-- **Weights:** 400
-- **Sizes:** 9px, 16px
-- **Line height:** 1.15–1.32
-- **Role:** Micro UI labels, cookie banner body, fine print — browser default fallback ensuring legibility at the smallest scale without committing to a custom face
-
-### Type Scale
-
-| Role | Size | Line Height | Letter Spacing | Token |
-|------|------|-------------|----------------|-------|
-| caption | 12px | 1.19 | — | `--text-caption` |
-| body-sm | 16px | 1.15 | — | `--text-body-sm` |
-| body | 18px | 1.21 | — | `--text-body` |
-| subheading | 39px | 1.19 | — | `--text-subheading` |
-| subheading-lg | 45px | 1.15 | — | `--text-subheading-lg` |
-| heading-sm | 54px | 1.39 | — | `--text-heading-sm` |
-| heading | 78px | 1.1 | — | `--text-heading` |
-| heading-lg | 94px | 0.76 | — | `--text-heading-lg` |
-| display | 225px | 1.25 | — | `--text-display` |
-
-## Tokens — Spacing & Shapes
-
-**Base unit:** 4px
-
-**Density:** spacious
-
-### Spacing Scale
-
-| Name | Value | Token |
-|------|-------|-------|
-| 8 | 8px | `--spacing-8` |
-| 12 | 12px | `--spacing-12` |
-| 28 | 28px | `--spacing-28` |
-| 40 | 40px | `--spacing-40` |
-| 48 | 48px | `--spacing-48` |
-| 64 | 64px | `--spacing-64` |
-| 68 | 68px | `--spacing-68` |
-| 152 | 152px | `--spacing-152` |
-
-### Border Radius
-
-| Element | Value |
-|---------|-------|
-| tags | 75px |
-| cards | 0px |
-| images | 0px |
-| inputs | 0px |
-| buttons | 75px |
-
-### Layout
-
-- **Page max-width:** 1078px
-- **Section gap:** 46px
-- **Card padding:** 34px
-- **Element gap:** 14px
-
-## Components
-
-### Ghost Pill Button (Dark Surface)
-**Role:** Primary action button used over iridescent or dark hero media
-
-Transparent background, 1px solid rgba(255,255,255,0.3) border, #ffffff text, 75px border-radius (full pill), 11px vertical and 33px horizontal padding, Roobert 16px weight 400. The translucent border dissolves into the iridescent background while the pill silhouette stays unmistakable.
-
-### Ghost Pill Button (Light Surface)
-**Role:** Secondary action on white or light gray sections
-
-Transparent background, 1px solid #000000 border, #000000 text, 75px border-radius, 11px vertical and 33px horizontal padding, Roobert 16px weight 400. Mirrors the dark-surface variant — same geometry, inverted palette.
-
-### Filled Neutral Pill
-**Role:** Cookie consent and utilitarian confirmations
-
-rgba(55,55,55,0.78) background (functionally Slate Pill #636363), #ffffff text, 1px solid #ffffff border, 75px border-radius, 11px vertical and 33px horizontal padding. The only solid-filled action in the system — used sparingly for compliance and consent, never for primary marketing CTAs.
-
-### Underline-Free Text Link
-**Role:** Inline navigation, menu items, language switcher, footer links
-
-No background, no border, 0px radius. Roobert 12–16px weight 400, color shifts between #ffffff (on dark) and #000000 (on light). Underlines are absent — context and weight set the link apart from body copy. Generous line-height (1.36 at 11px, 1.19 at 12px) keeps stacked menus airy.
-
-### Hero Display Headline
-**Role:** Full-viewport editorial title
-
-Roobert 225px weight 400, line-height 1.25, #ffffff over iridescent dark media. Letter-spacing normal. The headline is the hero — no subhead, no CTA, just one monumental phrase centered in the viewport breathing against fluid light.
-
-### Section Heading (Whisper Weight)
-**Role:** Atmospheric headline for manifesto or feature sections
-
-Roobert 78px weight 300, line-height 1.10. The 300-weight at this scale is anti-convention — most sites push 600–700 here. The whisper weight lets the headline feel like it is being spoken, not shouted, giving the editorial chamber its hushed authority.
-
-### Section Heading (Anchor Weight)
-**Role:** Bold editorial divider or statement
-
-Roobert 94px weight 400, line-height 0.76. The tight line-height (0.76) is dramatic — text lines almost touch, creating a dense typographic block that reads as art object. Used for large statement moments where the text itself is visual.
-
-### Project Card / List Row
-**Role:** Featured work entry — paired image and title
-
-Transparent background, 0px border-radius, no shadow. Image bleeds full-width within the 1078px container; title sits below in Roobert 16–18px weight 400. No card chrome — the card is content, not a container. Spacing between rows controlled by 14–46px gaps depending on section density.
-
-### Language Switcher
-**Role:** Top-bar locale selector (EN / VN / 中文)
-
-Three inline text links in Roobert 12px weight 400, color #ffffff or #000000 depending on surface, 0px radius, separated by visual whitespace rather than dividers. Active locale carries the same color but slightly heavier visual weight through spacing alone.
-
-### Rotating Scroll Indicator
-**Role:** Bottom-left circular badge prompting downward exploration
-
-Circular SVG badge with text tracing the circumference ('SCROLL DOWN · SCROLL DOWN'), rotating continuously at slow tempo. Sits at 0,0 of the bottom-left corner with small offset. Ink black stroke on transparent fill — a typographic punctuation mark, not a button.
-
-### Footer Address Block
-**Role:** Studio contact information
-
-Roobert 11px weight 400 line-height 1.36, #6d6d6d Felt Gray text. Tight 8px top margins between lines create a compact address stack that recedes into the page. No dividers or labels — the muted gray does the work.
-
-### Cookie Banner
-**Role:** Compliance notice with single accept action
-
-Fixed bottom bar, rgba(55,55,55,0.78) Slate Pill background, white body text in system-ui 9–16px, paired with Filled Neutral Pill 'Accept' button. Minimal copy, single action, no settings — the banner respects attention by asking for nothing beyond consent.
-
-### Top Navigation Bar
-**Role:** Persistent header with logo, locale, and menu
-
-Fixed transparent header 66px tall. Logo wordmark top-left (Roobert 16px weight 400 'monopo saigon'), language switcher centered, menu stack right-aligned (WORK / MANIFESTO / SAIGON SOULS / TEAM / CONTACT at 11–12px weight 400). No background fill — the header is invisible until content scrolls behind it.
-
-### Iridescent Hero Backdrop
-**Role:** Atmospheric media behind hero headlines
-
-Full-viewport organic gradient or video: soft sage green (rgb 160,224,171) dissolving through molten amber (rgb 255,172,46) into deep oxblood (rgb 165,45,37). Applied as a flowing, liquid texture — never as a flat gradient. This is the only chromatic surface in the entire system and exists only behind text, never as UI fill.
-
-## Do's and Don'ts
-
-### Do
-- Set display headlines at 225px Roobert weight 400 and let them own the viewport — never crowd them with subheads or CTAs
-- Use the 75px pill radius exclusively for buttons and tags — keep all other elements (cards, images, inputs) at 0px radius for sharp editorial contrast
-- Reserve color for one iridescent hero backdrop per page — keep all interface text, borders, and fills strictly in the black/white/gray scale
-- Use weight 300 at 78px for manifesto and atmospheric headlines to create whisper authority — never push above weight 400 at this scale
-- Set line-height to 0.70–0.76 on display sizes above 78px to let lines lock together as typographic art objects
-- Apply cubic-bezier(0.19, 1, 0.22, 1) easing to transform and color transitions with durations of 0.8–1.25s for patient, gliding motion
-- Keep all interactive text links at 0px radius with no underlines — let spacing, color, and context signal affordance
-
-### Don't
-- Never introduce a chromatic UI color — black, white, and gray are the interface palette; the iridescent gradient is media only
-- Never use box-shadow or elevation on cards, buttons, or images — the system relies on flat surfaces and hairline 1px borders
-- Never set border-radius between 1px and 74px — the system jumps from sharp 0px to full 75px pill, no intermediate rounding
-- Never use bold or heavy weights (600+) above 45px — large sizes should whisper at 300 or speak at 400, never shout
-- Never center-align body copy in address blocks, lists, or project descriptions — left-align with 8–14px line gaps for editorial flow
-- Never add gradients to buttons, badges, or UI controls — gradients belong only in the hero atmospheric media
-- Never use Raleway for body or navigation — it is a heading accent only, and even there it appears sparingly
-- Never fill the canvas with imagery — the system is text-dominant with one hero-sized visual gesture per page
-
-## Surfaces
-
-| Level | Name | Value | Purpose |
-|-------|------|-------|---------|
-| 1 | Paper | `#ffffff` | Primary canvas — most sections sit on pure white |
-| 2 | Slate Pill | `#636363` | Filled button surface for cookie consent and neutral actions |
-| 3 | Obsidian | `#000000` | Dark overlay and inverse section — full-bleed dark bands behind iridescent media |
-| 4 | Ash Mist | `#9a9a9a` | Quiet mid-tone layer for inset panels or disabled zones |
-
-## Elevation
-
-The system deliberately avoids shadow elevation. Surfaces are distinguished by color inversion (white to black bands) and hairline 1px borders rather than stacked shadows. The lone 'elevation' gesture is the translucent slate pill on the cookie banner, which uses background opacity rather than shadow to separate from content.
-
-## Imagery
-
-Imagery is theatrical and singular: one massive iridescent fluid texture dominates the hero — organic greens dissolving through amber into oxblood like oil on water or molten glass. It reads as full-bleed atmospheric media, possibly video or shader-driven canvas, and occupies the entire viewport as a singular sensory moment rather than a repeated pattern. Project showcases use contained editorial photography (tight product crops, campaign stills) presented without frames or borders — the image is the content. No illustration, no icons beyond tiny UI glyphs, no decorative shapes. Iconography is minimal or absent; the rotating circular text badge functions as the system's only typographic ornament. Overall density: text-dominant with one hero-sized visual gesture, then long quiet editorial stretches of typography and product imagery.
-
-## Layout
-
-Layout is max-width contained at 1078px, centered, with full-bleed dark hero sections breaking the container. The hero is full-viewport: centered monumental headline (Un i ted, Unbound) floating over iridescent media, minimal navigation floating at top, single rotating badge at bottom-left. Body sections follow a spacious editorial rhythm — generous 46px section gaps create breathing room between blocks, alternating between white and dark (black with white type) bands. Content arrangement is asymmetric: text-left/image-right and image-left/text-right alternations dominate, with no centered stacks outside the hero. Card grids appear as single-column project lists rather than multi-column grids — each project gets the full width with its image and title. Navigation is a transparent top bar with logo left, locale center, menu right — no sticky color shift, no shadow, just invisible persistence. The footer is a compact three-column address block (Tokyo, Saigon, London) with quiet 11px copy. Overall: editorial magazine pacing in a digital frame.
-
-## Agent Prompt Guide
-
-**Quick Color Reference**
-- text primary: #000000
-- text muted: #6d6d6d
-- background: #ffffff
-- dark overlay / inverse section: #000000
-- border (light surface): #000000
-- border (dark surface): rgba(255,255,255,0.3)
-- accent: none — the only chromatic color is the iridescent hero gradient, which is media only
-- primary action: no distinct CTA color
-
-**3 Example Component Prompts**
-No distinct primary action color was observed; use the extracted neutral button treatments instead of inventing a filled CTA color.
-
-2. Build a project list row: transparent background, 0px radius, no shadow. Full-bleed image at the top within the 1078px container, sharp corners. Project title below in Roobert 16px weight 400, color #000000. 46px gap to the next row. No card chrome, no borders, no padding around the content itself.
-
-3. Build a Ghost Pill Button on a light surface: transparent background, 1px solid #000000 border, 75px border-radius, 11px padding-top and padding-bottom, 33px padding-left and padding-right. Label in Roobert 16px weight 400, color #000000. No hover fill — animate border opacity and letter-spacing on transition with cubic-bezier(0.19, 1, 0.22, 1) over 0.8s.
-
-## Motion Personality
-
-Motion is expressive but unhurried — the system treats transitions as slow camera moves rather than UI snaps. The signature curve is cubic-bezier(0.19, 1, 0.22, 1) (a gentle ease-out) applied to transform, color, and opacity at 0.8s and 1.25s durations. Shorter easing uses plain 'ease' at 0.4s for color and opacity micro-transitions. A rotating animation runs continuously on the scroll-indicator badge at slow tempo. Transforms dominate over positional animation — elements glide, slide, and reveal through transform rather than repositioning layout. The 1.25s duration on transforms (69 occurrences) signals that the studio prefers patience over responsiveness; nothing should feel abrupt. Border transitions (6 occurrences) and flex-basis shifts are rare and reserved for layout reveals, not micro-interactions.
-
-## Similar Brands
-
-- **Resn** — Same liquid iridescent hero treatment behind monochrome editorial typography and full-pill ghost buttons
-- **Active Theory** — Same immersive full-bleed dark hero with single monumental headline and restrained monochrome chrome around it
-- **Locomotive** — Same editorial agency rhythm — oversized whisper-weight headlines, generous 46px+ section gaps, and zero shadow elevation
-- **Pentagram** — Same austere black-and-white editorial system with sharp 0px corners and custom geometric sans (Roobert echoing Pentagram's house faces)
-
-## Quick Start
-
-### CSS Custom Properties
-
-```css
-:root {
-  /* Colors */
-  --color-obsidian: #000000;
-  --color-paper: #ffffff;
-  --color-inkstone: #181818;
-  --color-felt-gray: #6d6d6d;
-  --color-slate-pill: #636363;
-  --color-ash-mist: #9a9a9a;
-  --color-pewter: #808080;
-  --color-iridescent-fade: #a02d25;
-  --gradient-iridescent-fade: linear-gradient(90deg, rgb(160, 224, 171), rgb(255, 172, 46) 50%, rgb(165, 45, 37));
-
-  /* Typography — Font Families */
-  --font-roobert: 'Roobert', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-raleway: 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-system-ui: 'system-ui', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 1.19;
-  --text-body-sm: 16px;
-  --leading-body-sm: 1.15;
-  --text-body: 18px;
-  --leading-body: 1.21;
-  --text-subheading: 39px;
-  --leading-subheading: 1.19;
-  --text-subheading-lg: 45px;
-  --leading-subheading-lg: 1.15;
-  --text-heading-sm: 54px;
-  --leading-heading-sm: 1.39;
-  --text-heading: 78px;
-  --leading-heading: 1.1;
-  --text-heading-lg: 94px;
-  --leading-heading-lg: 0.76;
-  --text-display: 225px;
-  --leading-display: 1.25;
-
-  /* Typography — Weights */
-  --font-weight-light: 300;
-  --font-weight-regular: 400;
-  --font-weight-semibold: 600;
-
-  /* Spacing */
-  --spacing-unit: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-28: 28px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-64: 64px;
-  --spacing-68: 68px;
-  --spacing-152: 152px;
-
-  /* Layout */
-  --page-max-width: 1078px;
-  --section-gap: 46px;
-  --card-padding: 34px;
-  --element-gap: 14px;
-
-  /* Border Radius */
-  --radius-lg: 10px;
-  --radius-full: 75.024px;
-
-  /* Named Radii */
-  --radius-tags: 75px;
-  --radius-cards: 0px;
-  --radius-images: 0px;
-  --radius-inputs: 0px;
-  --radius-buttons: 75px;
-
-  /* Surfaces */
-  --surface-paper: #ffffff;
-  --surface-slate-pill: #636363;
-  --surface-obsidian: #000000;
-  --surface-ash-mist: #9a9a9a;
-}
+---
+version: alpha
+name: AponiaJS — Zed layout reference
+description: Implementation targets for matching the composition of Zed.dev while using AponiaJS branding, examples, and destinations.
+colors:
+  primary: "#1348DC"
+  light:
+    surface: "#F5F5F3"
+    chrome: "#F4F4F2"
+    copy: "#393B43"
+    heading: "#000000"
+    rule: "#E1E2E6"
+    rule-strong: "#CBCDD3"
+    accent-fill: "#E5ECF4"
+    accent-copy: "#1C398E"
+    popover: "#FFFFFF"
+  dark:
+    surface: "#101115"
+    copy: "#A8ABB5"
+    heading: "#FFFFFF"
+    rule: "#1A1C21"
+    link: "#8EC5FF"
+    accent-fill: "#182232"
+    accent-copy: "#DBEAFE"
+  docs:
+    surface: "#F7F7F2"
+    chrome: "#F4F2EC"
+    copy: "#4B5362"
+    link: "#094ACE"
+  footer:
+    surface: "#0D0E11"
+    copy: "#BDBFC7"
+---
+
+# AponiaJS: Zed.dev layout specification
+
+**Match the composition before tuning the colors.** The reference opens with a centered italic headline, a pair of equally prominent demo windows, and actions in the windows’ caption strips. Rails, ruler marks, and a faint grid make the hero feel like one continuous drawing. A left-aligned sales pitch beside one demo, even with matching colors and fonts, is not a match.
+
+## Scope and evidence
+
+Observed in **Aside Browser on December 6, 2026**: [Zed homepage](https://zed.dev/) in Light and Dark, its command menu, the Zed feature section, the mobile navigation drawer, and the [Installation docs](https://zed.dev/docs/installation) with the mobile chapter drawer open and closed. Primary comparisons are `1440 × 900` and `390 × 844` CSS pixels. Layout measurements are browser bounding boxes; color swatches are sRGB approximations of computed colors, including compositing over the stated canvas. Grain and other visual details were judged from screenshots.
+
+The values under **Reference** describe Zed. The rules under **Aponia** specify the intended implementation, not the current site. Reproduce the spatial hierarchy, responsive transitions, and treatment of controls. Use AponiaJS names, logos, copy, and real examples. Do not reuse Zed or Delta product art, import their website CSS, or invent a second product, customer logos, downloads, or account flows. Pricing, Releases, Blog, and Extensions are not new routes in this scope.
+
+## Visual foundations
+
+| Role | Typeface | Treatment |
+|---|---|---|
+| Homepage headline | IBM Plex Serif | Italic, centered, balanced wrapping; `clamp(2.6rem, 2rem + 2.5vw, 2.8rem)` at a `16px` root; `1.2` leading; `−0.02em` tracking. Weight `340` Light / `320` Dark. |
+| Homepage section heading | IBM Plex Serif | Upright `25.6px/32px` desktop, `22.4px` minimum on small screens. Weight `390` Light / `360` Dark. |
+| Walkthrough stage title | IBM Plex Serif | `20px/25px`. |
+| Docs title and H2 | IBM Plex Serif | Title `34px`, weight `400`, docs link color; H2 `24px`, weight `400`, high-contrast ink. |
+| Body / article prose | iA Writer Quattro | `16/24px` for site copy, `16/26px` in docs. Use comfortable line lengths, not full-width paragraphs. |
+| Labels, buttons, and code | Writer for controls; Lilex for code and technical metadata | Controls `14/20px`, with tight tracking; uppercase technical labels `11px`; code `14/20px`; keycaps `11px` system mono. |
+
+- Start with `4px` spacing steps. Use `2px` for keycap corners, `4px` for regular controls and window corners, `6px` for the command menu, and `12px` for the mobile sheet’s upper corners. The frame and divider bands are square.
+- Keep light surfaces warm and near white. Dark is near black, with slightly higher contrast on control boundaries and a pale blue link accent. Keep the footer dark in both themes. Use subtle borders and compact inset/offset shadows, not fluffy cards or colored outer glows.
+- The primary caption action uses the blue tint, not solid blue. The reference pairs blue with a brick-colored secondary product tint (`#F2E6E3` / `#62291F` in Light). For Aponia, keep the second caption action neutral: it is another step in the same framework, not another brand. Use translucent tints over demo surfaces; the swatches are comparison values, not opaque overlays.
+- Use existing tokens in `app/global.css`. Implement styling with Tailwind utilities in the existing components. No new font, canvas effect, styling dependency, or external texture download is required.
+
+## Homepage frame and header
+
+**Reference.** The sticky header is `57px` including its bottom rule. Its navigation shares the content frame and has about `12–14px` of internal horizontal padding. At desktop the wordmark and navigation sit left; a low-chrome command trigger and a `32px` sign-up control sit right. Below `1024px`, the homepage header shows the wordmark and a single menu button. It is not the docs header.
+
+| CSS viewport | Observed frame | Hero flow |
+|---|---:|---|
+| `390px` | `343px` inside a `375px` client area; left rail at `16px` | Stacked; `16px` between windows |
+| `640–767px` | `24px` outer rails; `577px` inner width at `640px` | Stacked; `24px` between windows and `32px` pane insets |
+| `768–1023px` | `680px` at `768px`, `912px` at `1023px`; left rail at `48px` in both samples | Stacked; demo media `614 × 420px` at `768px` |
+| `1024–1279px` | `920px` at both endpoints | Two equal panes; media `419 × 349px` each at `1024px` |
+| `1280px` and above | `1120px` at `1280`, `1440`, and `1536px`; left rail at `152.5px` at `1440px` with a `15px` scrollbar | Two equal panes; media `519 × 432px` each at `1440px` |
+
+**Aponia.** Use Aponia’s mark in the left header slot, grouped project/resource links next to it, and the command menu and Quickstart on the right. On phones, move secondary controls into the menu. Keep the left and right frame rails continuous across every section. On wide desktop, show a second pair of quiet guide rails aligned with the outer page gutters. Full-width, `1px` horizontal rules continue out into the margins; the `14px` diagonal hatch band has denser lines inside the content frame, with small diamond nodes at the rail intersections. Align the nodes to the rail, not to inner text. Use `16px` for the phone content inset and `48px` for desktop section text. The desktop hero windows are the exception: their outer edges align with the main rails.
+
+## Hero: headline → two windows → attached actions
+
+```text
+DESKTOP (inside the 1120px rail-to-rail frame)
+┌──────────────────────────── sticky header ─────────────────────────────┐
+│        ──┤   From TypeScript to a running API   ├──                   │
+├──────────────────────────────┬─────────────────────────────────────────┤
+│  Controller                  │              HTTP request / response    │
+│  file bar and code editor    │              editable route and JSON    │
+│                              │                                         │
+│  title + detail [Quickstart] │        title + detail [Create project]   │
+╞══════════════════════════════╧═════════════════════════════════════════╡
+│                         Bun / Elysia / TypeScript                      │
+└────────────────────────────────────────────────────────────────────────┘
+
+PHONE
+┌──────── AponiaJS ─────────── Menu ┐
+│         Centered headline         │
+├───────────────────────────────────┤
+│  Controller window                │
+│  title + detail                   │
+│  [         Quickstart          ]  │
+│  HTTP preview window              │
+│  title + detail                   │
+│  [       Create project        ]  │
+└───────────────────────────────────┘
 ```
 
-### Tailwind v4
+**Reference.** At `1440 × 900`, the main frame starts at `y=57`. The headline starts at `y=105`, has one `54px` line, and is the only content in its band. Hairlines with short vertical end ticks flank it on desktop. The next horizontal rule is at `y≈207`, `48px` after the headline. Media starts at `y≈241`, ends at `y≈673`, and joins a `72px` in-window caption with a `32px` action on the right. A centered vertical seam splits the two panes, with `40px` of space on **each** side of it. The hero divider starts at `y≈778`.
 
-```css
-@theme {
-  /* Colors */
-  --color-obsidian: #000000;
-  --color-paper: #ffffff;
-  --color-inkstone: #181818;
-  --color-felt-gray: #6d6d6d;
-  --color-slate-pill: #636363;
-  --color-ash-mist: #9a9a9a;
-  --color-pewter: #808080;
-  --color-iridescent-fade: #a02d25;
+At `390 × 844`, the headline still starts at `y=105` and uses two `49.92px` lines; the side rules disappear. The headline band ends at `y≈253`. The first window starts at `y≈279`, has `309 × 280px` of demo media, then its caption and full-width `32px` action. The second window begins at `y≈707`. There is no text-and-button block between the headline and the first demo.
 
-  /* Typography */
-  --font-roobert: 'Roobert', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-raleway: 'Raleway', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-system-ui: 'system-ui', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+**Aponia.** Split the current `LandingHero` workbench into two complete sibling windows. Use the controller sample left/top, with compact file chrome and readable code. Use the editable greeting request and JSON result right/bottom, with an explicit simulated preview label. Keep Run in the demo and keep the two navigation actions in the attached caption bars. Put explanatory copy in those captions and move version metadata out of the headline band. On desktop, both windows start at the same y-coordinate and their caption baselines align. On phones, drop the center seam, stack the windows in the same order, and stack each action below its caption copy. Preserve the editable name, response announcement, and keyboard-scrollable code. Keep any scroll inside the code pane, not on the page.
 
-  /* Typography — Scale */
-  --text-caption: 12px;
-  --leading-caption: 1.19;
-  --text-body-sm: 16px;
-  --leading-body-sm: 1.15;
-  --text-body: 18px;
-  --leading-body: 1.21;
-  --text-subheading: 39px;
-  --leading-subheading: 1.19;
-  --text-subheading-lg: 45px;
-  --leading-subheading-lg: 1.15;
-  --text-heading-sm: 54px;
-  --leading-heading-sm: 1.39;
-  --text-heading: 78px;
-  --leading-heading: 1.1;
-  --text-heading-lg: 94px;
-  --leading-heading-lg: 0.76;
-  --text-display: 225px;
-  --leading-display: 1.25;
+Behind the hero, build the drafting-paper effect from a faint square grid, short ruler ticks beside the outer edges of the windows, and the thin crosshair rules. Use a restrained gradient: in Light, a very pale blue tint into cream into transparent; in Dark, use a barely visible charcoal wash rather than a blue spotlight. Grid and ticks should nearly disappear at a glance, and must not cross demo text or receive pointer events. Fine geometry matters more than reproducing Zed’s grain shader.
 
-  /* Spacing */
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-28: 28px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-64: 64px;
-  --spacing-68: 68px;
-  --spacing-152: 152px;
+## Sections after the hero
 
-  /* Border Radius */
-  --radius-lg: 10px;
-  --radius-full: 75.024px;
-}
-```
+Zed goes from the hero to a short centered proof band, then to larger product feature blocks, an ecosystem/catalog area, editorial cards, and a closing call to action. Respect that rhythm without adding unsupported pages or claims.
+
+| Order | Aponia content | Reference treatment |
+|---|---|---|
+| `#top` | Controller and HTTP preview | Two-window hero above |
+| Runtime strip | Bun, Elysia, and TypeScript facts | Centered, shallow proof band between hatch dividers. No customer-logo marquee. |
+| `#how-it-work` | Startup dependency resolution, HTTP routing, optional native Elysia access | “How it works” guide with three numbered stages |
+| `#index` | Getting started, core concepts, comparisons, and source | Compact, square-edged resource cells in a ruled grid, not detached rounded cards |
+| `#numbers` | Archived benchmark with version and methodology | Quiet editorial reading block; don't promote historical results as current performance |
+| `#start`, then footer | Existing create command and docs link; project navigation | Centered closing title, small controls, dark grouped footer |
+
+### Feature section
+
+**Reference.** The featured Zed section has a left-aligned intro inset `48px`, with actions opposite it on desktop. A rule separates intro and demo. At `1440px`, the feature rail is `466.7px` wide and the outer demo track is `652.3px` (`5:7`); the inner panel is about `620 × 349px` after `16px` insets. The selected row expands *in place* to fill the space above the inactive `44–45px` rows. Its title, description, and contextual link are in that expanded row. At `768–1023px`, stack the tabs and panel; below `768px`, Zed swaps the tablist for horizontal cards and slide controls.
+
+**Aponia.** Keep the **How it works** guide at `#how-it-work`, with `#principles` as a legacy anchor to the same section. Link to Quickstart from the introduction. Show all three numbered stages in a ruled list. Place each phase and title beside its explanation on desktop and above it on phones. Keep each explanation and docs link visible, with a keyboard-accessible disclosure for its TypeScript example. Exclude feature tabs, carousels, graph views, 3D models, and decorative motion.
+
+1. **At startup.** `AppModule` imports `GreetingModule`. Aponia validates the module declarations, creates the singleton `GreetingService`, and injects it into `GreetingController` before Bun starts listening. [Explore the module system](/docs/essentials/modules).
+2. **Per request.** A `GET /greetings/:name` request reaches the controller, which reads the name from the URL and calls its injected service. Elysia sends the result as JSON. [Read the first-route guide](/docs/getting-started/first-route).
+3. **Optional native Elysia access.** Use `AponiaFactory.createNative` with `configureNative` to add a `/health` route alongside the decorated greeting route on the same Elysia app. [See native Elysia access](/docs/elysia/native-access).
+
+### Menus and focus
+
+- **Command menu:** `576px` wide at desktop, centered `64px` from the top, `6px` corner radius, and `400px` maximum for the grouped list. Use a quiet border, soft shadow, and dim/blur behind the menu. On desktop the compact trigger shows a keyboard hint (`⌘⇧P` on macOS); preserve the existing supported shortcut. Open into the search field, support Up/Down and Enter, and return focus on Escape. Use an appropriate narrow-screen cap.
+- **Marketing drawer:** Full client width, bottom anchored, `12px` top corners. Use section rules between groups, a full-width theme control, and a clearly labeled Close control at the bottom. Keep search accessible here on phones. Preserve Escape, focus return, and dismissal on navigation.
+- Keep Light, Dark, and System choices. Typical transitions are `150ms` for utilities, `200ms` for the palette, `450ms` for the drawer; don't require motion to understand state. Honor reduced motion and use a visible `3px` keyboard outline with a `2px` offset. Keep inactive controls and low-contrast decorative rules distinct from text and focus indicators.
+
+## Docs: separate reading shell
+
+**Reference.** The Installation page has a `53px` sticky header at `781px` and above, and `61px` at `780px` and below. On desktop the mark is left, search is centered, and theme and the small primary action are right-aligned. A `280px` chapter tree occupies the left rail below the header. The article is capped at `690px`; a `200px` sticky outline is visible above `1200px`. At `1440px`, the article begins at `x≈390, y=85`. The light Installation page uses the docs paper and chrome tokens above. The desktop title is blue, has a compact copy button at the far right, and uses the same `34px` type size at `390px`.
+
+At `390px`, the header shows the mark, chapter toggle, search, and theme. The article H1 starts around `x=16, y=77`, copy moves below it, and there is no full-width sticky outline strip between header and title. The left chapter drawer overlays the article, rather than pushing it. The outline is hidden; on desktop the outline and chapter tree are separate from the article scroll. Article headings use fine rules and code examples use thin, mostly square frames.
+
+**Aponia.** Retain Fumadocs routing, indexed search, chapter groups, article copy and open actions, and deep links. Match the slot alignment: center desktop search, place the `280px` tree below the header, use the `690px` reading measure, and display the `200px` outline only above `1200px`. On phones, put the chapter button by the mark; put any article outline disclosure within the article, not in an always-on bar above the title. Put page tools inline with the title at desktop and directly beneath it on phones. Keep code and comparison overflow inside their own regions. Use the docs palette only within the docs shell; don't make docs look like the marketing hero.
+
+## Acceptance checks for the next implementation
+
+- Compare `1440 × 900` and `390 × 844` screenshots with the live reference in both themes. Take them at the top after fonts load; record `clientWidth` so scrollbar differences aren't mistaken for layout drift.
+- **Desktop hero:** centered italic headline with no above-demo CTA; two equal windows about `520px` wide, divided by a seam with `40px` of space on either side. Both caption actions are below the media inside their own windows. Aim for the title, media top, and hero divider to land near `y=105`, `y=241`, and `y=778` respectively with a one-line title.
+- **Phone hero:** headline centered and balanced; first pane is controller, then caption and full-width action, then HTTP pane. At `390px`, target the first media top near `y=279` and `280px` media height, allowing copy to wrap. At `320px`, the Run button and name input are visible and usable, and only the code panel may scroll horizontally.
+- **Frame and sections:** test `640`, `768`, `1024`, and `1280px` for stack-to-split behavior, consistent rails, and the unbroken sequence from hero through proof band, walkthrough, resources, and close.
+- **How it works:** on desktop and phones, all three numbered explanations and docs links remain visible in reading order. Verify each TypeScript example opens independently by keyboard and both `#how-it-work` and `#principles` land on the guide.
+- **Docs:** test `780/781px` for the drawer and `1200/1201px` for the outline. Verify readable article width, anchored headings clearing the sticky header, search navigation, copy controls, and Escape/focus return. Use the existing layout and Tailwind tokens before adding anything new.

@@ -41,18 +41,18 @@ Bun".
 ## At a glance
 
 <CompareMatrix
-  a="AponiaJS 0.6.0-alpha.18"
+  a="AponiaJS 1.0.0"
   b="AdonisJS"
   rows={[
     { feature: 'Runtime', a: { status: 'partial', text: 'Bun only' }, b: { status: 'partial', text: 'Node.js' } },
     { feature: 'Scope', a: { status: 'info', text: 'HTTP layer and DI container' }, b: { status: 'info', text: 'Full-stack application framework' } },
-    { feature: 'Maturity', a: { status: 'no', text: 'Alpha' }, b: { status: 'yes', text: 'Stable, with a long release history' } },
-    { feature: 'Dependency injection', a: { status: 'partial', text: 'Constructor injection, singleton only' }, b: { status: 'yes', text: 'IoC container with @inject()' } },
-    { feature: 'ORM', a: { status: 'no', text: 'None — bring your own client' }, b: { status: 'yes', text: 'Lucid, Active Record and query builder' } },
+    { feature: 'Maturity', a: { status: 'partial', text: '1.0.0 SemVer; newer ecosystem' }, b: { status: 'yes', text: 'Stable, with a long release history' } },
+    { feature: 'Dependency injection', a: { status: 'yes', text: 'Constructor injection with scopes' }, b: { status: 'yes', text: 'IoC container with @inject()' } },
+    { feature: 'ORM', a: { status: 'partial', text: '@aponiajs/database (Drizzle boundary)' }, b: { status: 'yes', text: 'Lucid, Active Record and query builder' } },
     { feature: 'Validation', a: { status: 'yes', text: 'Standard Schema, TypeBox, Elysia t' }, b: { status: 'yes', text: 'VineJS' } },
-    { feature: 'Authentication and authorization', a: { status: 'no', text: 'None' }, b: { status: 'yes', text: 'Auth guards and Bouncer policies' } },
-    { feature: 'Sessions, views, and frontend', a: { status: 'no', text: 'Cookie access only' }, b: { status: 'yes', text: 'Sessions, Edge templates, Vite and Inertia' } },
-    { feature: 'Config, mail, queues, events, i18n', a: { status: 'no', text: 'None' }, b: { status: 'yes', text: 'First-party packages' } },
+    { feature: 'Authentication and authorization', a: { status: 'yes', text: '@aponiajs/auth (JWT, OIDC, RBAC guards)' }, b: { status: 'yes', text: 'Auth guards and Bouncer policies' } },
+    { feature: 'Sessions, views, and frontend', a: { status: 'partial', text: '@aponiajs/session and @aponiajs/view' }, b: { status: 'yes', text: 'Sessions, Edge templates, Vite and Inertia' } },
+    { feature: 'Config, queues, events', a: { status: 'yes', text: 'First-party @aponiajs/* packages' }, b: { status: 'yes', text: 'First-party packages' } },
     { feature: 'CLI', a: { status: 'yes', text: 'Project and component schematics' }, b: { status: 'yes', text: 'Ace, with generators and custom commands' } },
   ]}
 />
@@ -140,9 +140,8 @@ real preference, not a technical advantage.
 - the service is an API, the storage decision is already made, and you do not
   want an ORM opinion attached to the router;
 - Bun is a requirement rather than a preference;
-- you want the module and injection model without the rest of a full-stack
-  framework;
-- alpha software is acceptable for this codebase.
+- you want the module and injection model without adopting a full-stack monolith;
+- you prefer composing Drizzle, Redis, and WebSockets via lightweight `@aponiajs/*` packages.
 
 </Choice>
 </ChoiceCards>

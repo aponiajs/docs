@@ -42,18 +42,18 @@ composition model. It is also stable, and AponiaJS is not.
 ## At a glance
 
 <CompareMatrix
-  a="AponiaJS 0.6.0-alpha.18"
+  a="AponiaJS 1.0.0"
   b="Fastify"
   rows={[
     { feature: 'Runtime', a: { status: 'partial', text: 'Bun only' }, b: { status: 'yes', text: 'Node, and Bun' } },
-    { feature: 'Maturity', a: { status: 'no', text: 'Alpha' }, b: { status: 'yes', text: 'Stable, widely deployed' } },
+    { feature: 'Maturity', a: { status: 'partial', text: '1.0.0 SemVer; newer ecosystem' }, b: { status: 'yes', text: 'Stable, widely deployed' } },
     { feature: 'Composition', a: { status: 'info', text: 'Module graph, imports and exports' }, b: { status: 'info', text: 'Plugins with encapsulation contexts' } },
     { feature: 'Wiring', a: { status: 'yes', text: 'Constructor injection from a container' }, b: { status: 'partial', text: 'decorate on the instance or scope' } },
     { feature: 'Validation', a: { status: 'yes', text: 'Standard Schema, TypeBox, Elysia t' }, b: { status: 'yes', text: 'JSON Schema, compiled with Ajv' } },
     { feature: 'Response serialization', a: { status: 'partial', text: "Elysia's; no unknown-field policy" }, b: { status: 'yes', text: 'Compiled from the response schema' } },
-    { feature: 'Lifecycle hooks', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: 'A documented hook at every request phase' } },
+    { feature: 'Lifecycle hooks', a: { status: 'yes', text: 'Module, app, and request lifecycle hooks' }, b: { status: 'yes', text: 'A documented hook at every request phase' } },
     { feature: 'Error format', a: { status: 'yes', text: 'RFC 9457 Problem Details built in' }, b: { status: 'yes', text: 'Fastify shape, customisable' } },
-    { feature: 'OpenAPI', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: '@fastify/swagger from route schemas' } },
+    { feature: 'OpenAPI', a: { status: 'yes', text: '@aponiajs/openapi from compiled routes' }, b: { status: 'yes', text: '@fastify/swagger from route schemas' } },
     { feature: 'Ecosystem', a: { status: 'partial', text: 'Elysia plugins' }, b: { status: 'yes', text: 'Large first-party plugin set' } },
   ]}
 />
@@ -143,7 +143,7 @@ instance.
   registration order;
 - your validators are Zod, ArkType, or Valibot and you would rather not
   translate them to JSON Schema;
-- alpha software is acceptable for this codebase.
+- you want Nest-style modules, DI, and enhancers built for Bun.
 
 </Choice>
 </ChoiceCards>

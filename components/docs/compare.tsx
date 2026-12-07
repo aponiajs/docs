@@ -1,37 +1,18 @@
 import type { ReactNode } from 'react';
 
-/*
- * The comparison pages are the only surface on the site that carries hue. The
- * rest of the documentation is deliberately monochrome, and a table of twelve
- * prose rows is exactly where that stops working: "implemented" and "not
- * implemented" read identically in grey, so the reader has to parse every cell.
- * Colour here is a legend, not decoration — one meaning per hue, always paired
- * with a word and a shape so it survives greyscale and colour blindness.
- *
- * Tailwind's palette is used directly with `dark:` pairs rather than new
- * theme tokens: these values must not leak into the global surface.
- */
-
 type Status = 'yes' | 'no' | 'partial' | 'info';
 
-/*
- * Hue lives in the six-pixel dot, not in the sentence. Colouring the text too
- * meant three saturated colours competing at body size in every row, which is
- * tiring to read and adds nothing the dot has not already said. Rows for things
- * that do not exist also recede into the muted grey rather than shouting in
- * red — an absent feature should not be the loudest thing on the page.
- */
 const statusStyles: Record<Status, { dot: string; text: string }> = {
   yes: {
-    dot: 'bg-emerald-600/80 dark:bg-emerald-400/80',
+    dot: 'bg-syntax-string dark:bg-night-string',
     text: 'text-fd-foreground',
   },
   no: {
-    dot: 'bg-rose-400/70 dark:bg-rose-400/60',
+    dot: 'bg-bench dark:bg-night-bench',
     text: 'text-fd-muted-foreground',
   },
   partial: {
-    dot: 'bg-amber-500/75 dark:bg-amber-400/70',
+    dot: 'bg-warning dark:bg-night-warning',
     text: 'text-fd-foreground',
   },
   info: {
@@ -99,7 +80,7 @@ export function CompareMatrix({
   rows: CompareRow[];
 }) {
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-fd-border">
+    <div className="my-6 overflow-hidden rounded-control border border-fd-border bg-fd-card">
       <div
         className={`${columns} hidden border-b border-fd-border bg-fd-muted px-4 py-3`}
       >
@@ -144,9 +125,9 @@ const choiceTones = {
   },
   aponia: {
     frame:
-      'border-emerald-600/25 bg-emerald-600/[0.045] dark:border-emerald-400/20 dark:bg-emerald-400/[0.05]',
+      'border-fd-primary/25 bg-fd-accent/50',
     header: 'text-fd-foreground',
-    rule: 'bg-emerald-600/70 dark:bg-emerald-400/70',
+    rule: 'bg-fd-primary',
   },
 } as const;
 
@@ -162,7 +143,7 @@ export function Choice({
   const style = choiceTones[tone];
 
   return (
-    <section className={`rounded-lg border p-5 ${style.frame}`}>
+    <section className={`rounded-control border p-4 ${style.frame}`}>
       <h3
         className={`m-0 flex items-center gap-2.5 text-[0.95rem] font-semibold ${style.header}`}
       >
@@ -194,7 +175,7 @@ export function FrameworkList({
   }[];
 }) {
   return (
-    <ul className="my-6 grid list-none gap-0 divide-y divide-fd-border overflow-hidden rounded-lg border border-fd-border pl-0">
+    <ul className="my-6 grid list-none gap-0 divide-y divide-fd-border overflow-hidden rounded-control border border-fd-border bg-fd-card pl-0">
       {items.map((item) => {
         const heading = (
           <span className="text-[0.95rem] font-semibold text-fd-foreground">
@@ -222,7 +203,7 @@ export function FrameworkList({
                   className={`font-mono text-[0.6rem] tracking-[0.08em] uppercase ${
                     item.stable
                       ? 'text-fd-muted-foreground'
-                      : 'text-amber-700 dark:text-amber-400/90'
+                      : 'text-warning dark:text-night-warning'
                   }`}
                 >
                   {item.stable ? 'Stable' : 'Alpha'}
@@ -249,7 +230,7 @@ export function FrameworkList({
  */
 export function Verdict({ children }: { children: ReactNode }) {
   return (
-    <aside className="my-6 rounded-r-lg border-l-2 border-fd-muted-foreground/40 bg-fd-muted/50 px-5 py-4">
+    <aside className="my-6 rounded-r-control border-l-2 border-fd-primary/50 bg-fd-accent/50 px-5 py-4">
       <p className={`${columnLabel} m-0 mb-1.5`}>Short answer</p>
       <div className="text-[0.95rem] leading-relaxed text-fd-foreground [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
         {children}

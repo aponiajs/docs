@@ -1,0 +1,65 @@
+---
+title: "01 · Overview"
+description: "Understand how AponiaJS organizes modules, providers, controllers, and HTTP platforms in two minutes."
+---
+
+**Use when:** starting with AponiaJS or deciding where a new feature belongs.
+
+AponiaJS is a TypeScript framework for Bun. Every application is built from
+three building blocks — **modules**, **providers**, and **controllers** — and
+can run on **Elysia** (default), **Hono**, or **H3** without changing your
+application code.
+
+## The mental model
+
+Think of an AponiaJS app as four layers:
+
+1. **Providers (`@Injectable()`)** hold your business logic and shared services (like a database client or `GreetingService`).
+2. **Controllers (`@Controller()`)** receive HTTP requests, validate inputs, call providers, and return responses.
+3. **Modules (`@Module()`)** group related controllers and providers together and control what other modules can see.
+4. **A Platform (`@aponiajs/platform-elysia`, `platform-hono`, or `platform-h3`)** boots the module graph once at startup and connects it to the HTTP server.
+
+```text
+@Module / @Controller / @Get  ->  metadata recorded on your classes
+compileRootModule             ->  checked at startup before the port opens
+compileModuleGraph            ->  singletons wired & ready (0 lookups per request)
+AponiaFactory.create          ->  routes mounted on Elysia, Hono, or H3
+```
+
+## How the packages fit together
+
+| Package | What it owns |
+| --- | --- |
+| `@aponiajs/common` | Decorators (`@Module`, `@Controller`, `@Get`, `@Injectable`), tokens, errors |
+| `@aponiajs/core` | Module graph compiler and dependency injection container |
+| `@aponiajs/platform-*` | HTTP server integration (`platform-elysia` by default, or `platform-hono` / `platform-h3`) |
+
+Dependencies only point one way: `common` → `core` → your chosen platform
+package. Your application code only imports from `@aponiajs/common` (and calls
+`AponiaFactory` from your platform package in `src/main.ts`).
+
+## Decorators or plain functions
+
+Decorators are optional. If you prefer plain TypeScript objects without
+experimental decorators, `defineModule`, `defineController`, and the
+`provide*` helpers build the exact same definitions by hand:
+
+```ts
+import { defineModule, provideClass } from "@aponiajs/common";
+
+export const UsersModule = defineModule({
+  id: "UsersModule",
+  providers: [provideClass(UsersService, [])],
+});
+```
+
+Both authoring styles work side by side and stay fully supported.
+
+## Catch mistakes before traffic arrives
+
+Instead of failing on the first user request, AponiaJS validates your entire
+application graph at boot. Duplicate modules, circular imports, missing
+providers, and invalid exports all fail immediately on startup with a clear
+`AponiaError` code.
+
+Next: [02 · Install and generate](/docs/learn/02-install-and-generate) · Platform guide: [Platforms & adapters](/docs/platforms/adapters) · Deep dive: [Architecture and style](/docs/build/architecture-and-style)

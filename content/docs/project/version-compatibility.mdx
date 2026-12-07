@@ -1,39 +1,36 @@
 ---
 title: Version compatibility
-description: Align Bun, Elysia, TypeScript, and synchronized AponiaJS package versions.
+description: Align Bun, Elysia, TypeBox, TypeScript, and synchronized AponiaJS 1.0.0 package versions.
 ---
 
-The `0.6.0-alpha.18` source and generated application template use:
+The `1.0.0` (`latest`) release and generated application template pin:
 
-| Dependency | Documented baseline |
+| Dependency | Supported contract |
 | --- | --- |
-| Bun | `1.3.14` |
-| Elysia | `^1.4.29`, a peer dependency of the platform package |
-| TypeScript | `^7.0.2` in the generated template |
-| reflect-metadata | `^0.2.2`, installed through `@aponiajs/common` |
-| @standard-schema/spec | `^1.1.0`, installed through `@aponiajs/common` |
+| AponiaJS | `1.0.0` (`latest`) across all 39 publishable packages |
+| Bun | `1.4.5`, pinned by `packageManager` and the CI toolchain |
+| Elysia | `2.0.0-rc.4`, declared as the exact peer of `@aponiajs/platform-elysia` |
+| TypeBox | `^1.4.6`, peer dependency of Elysia 2 |
+| TypeScript | `experimentalDecorators` and `emitDecoratorMetadata` required in consumer `tsconfig.json` |
 
-All public AponiaJS packages are versioned together and published to the npm
-`alpha` distribution tag. Avoid mixing versions:
+All 39 public AponiaJS packages are versioned together and published to npm
+under `latest`. Avoid mixing AponiaJS versions within one application:
 
 ```json
 {
   "dependencies": {
-    "@aponiajs/common": "0.6.0-alpha.18",
-    "@aponiajs/platform-elysia": "0.6.0-alpha.18",
-    "elysia": "^1.4.29"
+    "@aponiajs/common": "1.0.0",
+    "@aponiajs/platform-elysia": "1.0.0",
+    "elysia": "2.0.0-rc.4"
   }
 }
 ```
 
-Install with the channel when you want the newest alpha:
+Install the default Elysia HTTP stack with Bun:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
 ```
-
-Use the version actually published for every Aponia package when npm lags
-behind the source branch.
 
 ## TypeScript requirements
 
@@ -50,11 +47,13 @@ behind the source branch.
 ```
 
 The generated project is ESM (`"type": "module"`) and uses explicit `.ts`
-extensions for local imports.
+extensions for local imports. Omitting `experimentalDecorators` or
+`emitDecoratorMetadata` causes a silently empty route plan and `404` responses.
 
-<Callout type="info" title="Pre-1.0 policy">
-  AponiaJS uses `0.y.z` for initial development, so a minor release may break
-  the API before `1.0.0` marks the first stable public API. On npm, `latest`
-  tracks the newest stable release and never an alpha, so install the `alpha`
-  (or `next`) tag to follow current development.
+<Callout type="info" title="Semantic Versioning from 1.0.0">
+  From `1.0.0`, the public API follows Semantic Versioning: breaking changes
+  require a major release, while additive exports and backward-compatible fixes
+  ship in minor or patch releases. See [Stability and the Public API](/docs/reference/stability)
+  and [Elysia compatibility](/docs/platforms/elysia-compatibility) for the full
+  contract.
 </Callout>

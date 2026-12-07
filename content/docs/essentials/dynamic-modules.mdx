@@ -39,9 +39,11 @@ ElysiaPluginModule.registerAsync({
 });
 ```
 
-<Callout type="warning" title="registerAsync is not an async provider">
-  Despite its name, `useFactory` currently returns the plugin synchronously.
-  Promise-based provider initialization is not implemented.
+<Callout type="info" title="Plugin factory timing">
+  `ElysiaPluginModule.registerAsync` runs its factory synchronously while
+  composing Elysia plugins at boot. General DI providers support async
+  `useFactory` initialization; see
+  [Dependency injection](/docs/build/dependency-injection).
 </Callout>
 
 ## Plugin imports that carry their type

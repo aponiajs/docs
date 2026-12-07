@@ -1,72 +1,43 @@
-const figures = [
-  {
-    value: '74.57',
-    unit: '%',
-    label: 'Throughput retained',
-    note: 'Archived v0.3.17 run on Bun 1.3.14.',
-  },
-  {
-    value: '0.190',
-    unit: 'µs',
-    label: 'Added p50',
-    note: '0.531 µs baseline, 0.721 µs here.',
-  },
-  {
-    value: '0',
-    unit: '',
-    label: 'Lookups per request',
-    note: 'Singletons captured by the route closure.',
-  },
-] as const;
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { focus, sectionHeading, sectionInset, textLink } from '@/lib/ui';
 
 export function LandingNumbers() {
   return (
-    <section id="numbers" aria-labelledby="numbers-title">
-      <header className="mb-9 grid gap-5 md:mb-14 md:gap-8">
-        <p className="mono-tag">
-          <b>03</b> Record
+    <section id="numbers" aria-labelledby="numbers-title" className={`${sectionInset} grid items-start gap-5 py-6 md:py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12`}>
+      <div>
+        <h2 id="numbers-title" className={sectionHeading}>Archived benchmark</h2>
+        <p className="mt-2 max-w-[44ch] leading-6 text-pretty">
+          AponiaJS added 0.190&nbsp;µs to median latency in this run. Each route held its singleton providers and made zero lookups per request.
         </p>
-        <h2
-          id="numbers-title"
-          className="max-w-[15ch] text-[clamp(2.4rem,6.5vw,5.5rem)] leading-[0.9] tracking-[-0.055em]"
-        >
-          Every number
-          <br />
-          carries its scope.
-        </h2>
-      </header>
-
-      <dl className="grid border-t border-ink md:grid-cols-3">
-        {figures.map(({ value, unit, label, note }) => (
-          <div
-            key={label}
-            className="grid content-start gap-3.5 border-b border-rule px-4 py-6 md:border-r md:px-7 md:py-9 md:last:border-r-0 md:first:pl-0"
-            data-mono-reveal
-          >
-            <dt className="flex items-baseline gap-1 text-ink tabular-nums">
-              <span className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[0.85] font-medium tracking-[-0.06em]">
-                {value}
-              </span>
-              <span className="font-mark text-[0.95rem] text-ink-faint">
-                {unit}
-              </span>
-            </dt>
-            <dd className="grid gap-1.5">
-              <b className="font-mark text-[0.72rem] font-medium tracking-[0.1em] text-ink uppercase">
-                {label}
-              </b>
-              <span className="max-w-[34ch] text-[0.82rem] leading-[1.55] text-ink-faint">
-                {note}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <p className="mt-7 max-w-[62ch] border-l border-ink pl-4 text-[0.85rem] leading-[1.6] text-ink-faint text-pretty md:mt-11">
-        Archived runs on pinned versions. Not a capacity claim. Method is in the
-        benchmark docs.
-      </p>
+        <Link href="/docs/benchmark" className={`${textLink} ${focus} mt-2 inline-flex min-h-8 items-center gap-1.5 text-sm`}>
+          Benchmark methodology <ArrowRight aria-hidden="true" className="size-3.5" />
+        </Link>
+      </div>
+      <table className="w-full border-collapse text-sm leading-5">
+        <caption className="pb-3 text-left font-mono text-caption text-muted-copy dark:text-night-copy">
+          In-process run · AponiaJS&nbsp;v0.3.17 · Bun&nbsp;1.3.14
+        </caption>
+        <thead className="border-y border-rule text-title dark:border-night-rule-strong dark:text-night-title">
+          <tr>
+            <th scope="col" className="py-2 text-left font-normal">Metric</th>
+            <th scope="col" className="py-2 ps-2 text-right font-normal">Elysia baseline</th>
+            <th scope="col" className="py-2 ps-2 text-right font-normal">AponiaJS</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-rule border-b border-rule font-mono tabular-nums dark:divide-night-rule-strong dark:border-night-rule-strong">
+          <tr>
+            <th scope="row" className="py-2.5 text-left font-sans font-normal">Relative throughput</th>
+            <td className="ps-2 text-right">100%</td>
+            <td className="ps-2 text-right">74.57%</td>
+          </tr>
+          <tr>
+            <th scope="row" className="py-2.5 text-left font-sans font-normal">Median latency</th>
+            <td className="ps-2 text-right">0.531&nbsp;µs</td>
+            <td className="ps-2 text-right">0.721&nbsp;µs</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   );
 }

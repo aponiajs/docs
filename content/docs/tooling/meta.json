@@ -1,0 +1,9 @@
+{
+  "title": "Tooling",
+  "pages": [
+    "index",
+    "cli",
+    "libraries",
+    "plugin-packages"
+  ]
+}

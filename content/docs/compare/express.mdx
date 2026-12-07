@@ -42,11 +42,11 @@ every other framework here combined.
 ## At a glance
 
 <CompareMatrix
-  a="AponiaJS 0.6.0-alpha.18"
+  a="AponiaJS 1.0.0"
   b="Express"
   rows={[
     { feature: 'Runtime', a: { status: 'partial', text: 'Bun only' }, b: { status: 'yes', text: 'Node, and Bun' } },
-    { feature: 'Age and stability', a: { status: 'no', text: 'Alpha' }, b: { status: 'yes', text: 'The most widely deployed Node framework' } },
+    { feature: 'Age and stability', a: { status: 'partial', text: '1.0.0 SemVer; newer ecosystem' }, b: { status: 'yes', text: 'The most widely deployed Node framework' } },
     { feature: 'TypeScript', a: { status: 'yes', text: 'Written in TypeScript, types first-class' }, b: { status: 'partial', text: 'Types come from @types/express' } },
     { feature: 'Structure', a: { status: 'yes', text: 'Modules, controllers, providers' }, b: { status: 'no', text: 'Whatever you build' } },
     { feature: 'Dependency injection', a: { status: 'yes', text: 'Constructor injection' }, b: { status: 'no', text: 'None' } },
@@ -76,19 +76,23 @@ why two Express codebases rarely look alike.
 
 ## AponiaJS gives you a shape
 
-```ts
-import { Controller, Get, Injectable, Module, Param } from "@aponiajs/common";
-import { AponiaFactory } from "@aponiajs/platform-elysia";
+```ts title="src/users/user.service.ts"
+import { Injectable } from "@aponiajs/common";
 
 @Injectable()
-class UserService {
+export class UserService {
   find(id: string) {
     return { id };
   }
 }
+```
+
+```ts title="src/users/user.controller.ts"
+import { Controller, Get, Param } from "@aponiajs/common";
+import { UserService } from "./user.service.ts";
 
 @Controller("users")
-class UserController {
+export class UserController {
   constructor(private readonly users: UserService) {}
 
   @Get(":id")
@@ -96,9 +100,20 @@ class UserController {
     return this.users.find(id);
   }
 }
+```
+
+```ts title="src/app.module.ts"
+import { Module } from "@aponiajs/common";
+import { UserController } from "./users/user.controller.ts";
+import { UserService } from "./users/user.service.ts";
 
 @Module({ controllers: [UserController], providers: [UserService] })
-class AppModule {}
+export class AppModule {}
+```
+
+```ts title="src/main.ts"
+import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { AppModule } from "./app.module.ts";
 
 await (await AponiaFactory.create(AppModule)).listen(3000);
 ```
@@ -117,13 +132,12 @@ Whatever middleware you rely on, budget for replacing it with an Elysia plugin
 or writing it yourself.
 
 **Middleware model.** Express middleware is the extension point for
-everything. AponiaJS does not implement middleware, guards, or interceptors —
-cross-cutting behaviour is an Elysia hook, added through
-[native access](/docs/elysia/native-access) or a
-[plugin module](/docs/elysia/plugin-modules).
+everything. AponiaJS compiles guards, interceptors, pipes, exception filters,
+and `AponiaMiddleware` into the route pipeline, and still lets you attach
+native platform plugins or hooks (see [Execution enhancers](/docs/build/enhancers)).
 
-**Risk.** Express has a decade of production behind it and a stable major
-release. AponiaJS is alpha.
+**Ecosystem age.** Express has over a decade of production mileage across
+Node.js. AponiaJS `1.0.0` is much newer with a smaller third-party ecosystem.
 
 ## Which one to pick
 
@@ -144,7 +158,7 @@ release. AponiaJS is alpha.
   them;
 - the codebase is large enough that "where does this go" is a recurring
   question;
-- alpha software is acceptable for this codebase.
+- you prefer Nest-style modules and DI compiled onto Elysia, Hono, or H3.
 
 </Choice>
 </ChoiceCards>

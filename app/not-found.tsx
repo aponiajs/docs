@@ -1,45 +1,31 @@
 import Link from 'next/link';
-
-const action =
-  'inline-flex min-h-12 items-center gap-1.5 border-r border-b border-ink/25 px-[1.15rem] text-ink-faint transition-colors duration-150 hover:bg-sunk hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink active:translate-y-px';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { AponiaLogo } from '@/components/brand/AponiaLogo';
+import { SiteSearch } from '@/components/site/SiteSearch';
+import { ThemeControl } from '@/components/site/ThemeControl';
+import { siteConfig } from '@/lib/site';
+import { focus, frame, neutral, primary, rails, skipLink, textLink } from '@/lib/ui';
 
 export default function NotFound() {
   return (
-    <main className="aponia-404 grid min-h-[100dvh] flex-1 items-center font-face text-ink">
-      <div className="mx-auto w-[min(100%-3.5rem,68rem)] py-20 md:py-32">
-        <p className="flex items-center gap-2.5 font-mark text-[0.6rem] tracking-[0.12em] tabular-nums text-ink-faint uppercase before:h-px before:w-7 before:flex-none before:bg-ink before:content-['']">
-          <b className="font-medium text-ink">Error 404</b> Route not resolved
-        </p>
-
-        <h1 className="mt-7 max-w-[14ch] text-[clamp(3rem,8vw,7rem)] leading-[0.86] font-normal tracking-[-0.07em] text-balance md:mt-11">
-          Nothing is mounted at this path.
-        </h1>
-
-        <p className="mt-6 max-w-[34rem] text-[0.95rem] leading-[1.6] text-ink-faint text-pretty md:mt-9">
-          The page was moved, renamed, or never existed. The documentation index
-          below lists every route the site currently serves.
-        </p>
-
-        <nav
-          className="mt-10 flex flex-wrap border-t border-l border-ink/25 font-mark text-[0.72rem] md:mt-14"
-          aria-label="Recovery links"
-        >
-          <Link href="/" className={`${action} text-ink`}>
-            Back to home
-          </Link>
-          <Link href="/docs" className={action}>
-            Documentation
-          </Link>
-          <a
-            href="https://github.com/aponiajs/aponiajs/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={action}
-          >
-            Report a broken link <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </div>
-    </main>
+    <div className={`${rails} flex min-h-dvh flex-1 flex-col bg-paper dark:bg-night`}>
+      <a href="#main-content" className={`${skipLink} ${focus}`}>Skip to content</a>
+      <header className={`${frame} flex h-site-header items-center justify-between gap-2 border-b border-rule text-title dark:border-night-rule dark:text-night-title`}>
+        <Link href="/" aria-label="AponiaJS home" className={focus}><AponiaLogo /></Link>
+        <div className="flex items-center gap-1.5"><SiteSearch /><ThemeControl /></div>
+      </header>
+      <main id="main-content" tabIndex={-1} className={`${frame} flex flex-1 items-center justify-center border-x border-rule px-4 py-12 focus:outline-none dark:border-night-rule`}>
+        <div className="w-full max-w-md">
+          <p className="font-mono text-xs tracking-wider text-blue-ink dark:text-night-link">HTTP 404</p>
+          <h1 className="mt-3 font-serif text-[clamp(2.2rem,7vw,2.8rem)] leading-[1.13] tracking-[-0.02em] text-title dark:text-night-title">Page not found</h1>
+          <p className="mt-3 max-w-[42ch] leading-6">This address may have moved. Search the docs or return to the homepage.</p>
+          <nav aria-label="Recovery links" className="mt-5 flex flex-wrap items-center gap-2">
+            <Link href="/docs" className={`${primary} ${focus} h-9`}>Documentation <ArrowRight aria-hidden="true" className="size-3.5" /></Link>
+            <Link href="/" className={`${neutral} ${focus} h-9`}>Back to home</Link>
+          </nav>
+          <a href={`${siteConfig.repository}/issues`} className={`${textLink} ${focus} mt-5 inline-flex min-h-8 items-center gap-1.5 text-sm`}>Report a broken link <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>
+        </div>
+      </main>
+    </div>
   );
 }

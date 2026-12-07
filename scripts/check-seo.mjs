@@ -9,7 +9,7 @@ const configuredSiteUrl =
 const siteUrl = new URL(configuredSiteUrl);
 const baseUrl = siteUrl.toString().replace(/\/$/, '');
 const socialImageUrl = new URL(
-  process.env.NEXT_PUBLIC_OG_IMAGE ?? '/og/docs/image.png',
+  process.env.NEXT_PUBLIC_OG_IMAGE ?? '/og/home.png',
   `${baseUrl}/`,
 ).toString();
 
@@ -53,6 +53,8 @@ const requiredFiles = [
   'robots.txt',
   'sitemap.xml',
   'manifest.webmanifest',
+  'og/home.png',
+  'og/docs/image.png',
   'llms.txt',
   'llms-full.txt',
 ];

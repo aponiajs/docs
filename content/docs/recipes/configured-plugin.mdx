@@ -9,18 +9,24 @@ Define a typed configuration token:
 bun add @elysiajs/jwt
 ```
 
-```ts title="src/config.module.ts"
-import {
-  Inject,
-  Injectable,
-  Module,
-  createToken,
-  provideValue,
-} from "@aponiajs/common";
+```ts title="src/config/config.service.ts"
+import { Inject, Injectable, createToken } from "@aponiajs/common";
 
-interface AuthConfig {
+export interface AuthConfig {
   readonly secret: string;
 }
+
+export const AUTH_CONFIG = createToken<AuthConfig>("AUTH_CONFIG");
+
+@Injectable()
+export class ConfigService {
+  constructor(@Inject(AUTH_CONFIG) readonly auth: AuthConfig) {}
+}
+```
+
+```ts title="src/config/config.module.ts"
+import { Module, provideValue } from "@aponiajs/common";
+import { AUTH_CONFIG, ConfigService } from "./config.service.ts";
 
 function requireEnvironment(name: string): string {
   const value = Bun.env[name]?.trim();
@@ -30,13 +36,7 @@ function requireEnvironment(name: string): string {
   return value;
 }
 
-const AUTH_CONFIG = createToken<AuthConfig>("AUTH_CONFIG");
 const jwtSecret = requireEnvironment("JWT_SECRET");
-
-@Injectable()
-export class ConfigService {
-  constructor(@Inject(AUTH_CONFIG) readonly auth: AuthConfig) {}
-}
 
 @Module({
   providers: [
@@ -54,7 +54,8 @@ Use it in plugin registration:
 import { Module } from "@aponiajs/common";
 import { ElysiaPluginModule } from "@aponiajs/platform-elysia";
 import { jwt } from "@elysiajs/jwt";
-import { ConfigModule, ConfigService } from "./config.module.ts";
+import { ConfigModule } from "./config/config.module.ts";
+import { ConfigService } from "./config/config.service.ts";
 
 @Module({
   imports: [
@@ -73,10 +74,9 @@ import { ConfigModule, ConfigService } from "./config.module.ts";
 export class AuthModule {}
 ```
 
-<Callout type="warning" title="Use real secret management in deployed apps">
-  Supply `JWT_SECRET` through your deployment's secret store. The example
-  rejects missing and whitespace-only values because AponiaJS does not yet ship
-  a configuration or secrets package.
+<Callout type="info" title="Prefer @aponiajs/config for app-wide settings">
+  Supply `JWT_SECRET` through your deployment's secret store. For schema-validated
+  `.env` configuration across your app, see [Configuration](/docs/build/configuration).
 </Callout>
 
 The factory must return synchronously.

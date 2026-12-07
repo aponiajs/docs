@@ -1,0 +1,22 @@
+{
+  "title": "Learning path",
+  "pages": [
+    "index",
+    "01-overview",
+    "02-install-and-generate",
+    "03-modules",
+    "04-providers-and-injection",
+    "05-controllers-and-routes",
+    "06-request-parameters",
+    "07-validation",
+    "08-enhancers",
+    "09-files",
+    "10-lifecycle",
+    "11-errors",
+    "12-logging",
+    "13-native-plugins",
+    "14-devtools",
+    "15-testing",
+    "16-releasing"
+  ]
+}

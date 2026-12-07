@@ -1,0 +1,12 @@
+export const control = 'inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2.5 text-sm leading-5 tracking-[-0.025em] transition-[background-color,border-color,color,box-shadow,translate,scale] duration-150 ease-in-out motion-reduce:transition-none motion-safe:active:translate-y-px motion-safe:active:scale-[0.99]';
+export const ghost = `${control} hover:bg-neutral-hover dark:hover:bg-night-hover`;
+export const neutral = `${control} border border-rule-strong/50 bg-neutral-control text-title shadow-control hover:bg-neutral-hover hover:shadow-none dark:border-night-border/20 dark:bg-night-control dark:text-night-control-copy dark:hover:bg-night-hover`;
+export const primary = `${control} border border-blue-ink/25 bg-blue-wash text-blue-text shadow-tinted-control hover:bg-blue-hover hover:shadow-none dark:border-night-link/20 dark:bg-night-blue-wash dark:text-night-blue-text dark:hover:bg-night-blue-hover`;
+export const textLink = 'text-blue-ink underline decoration-blue-ink/20 underline-offset-4 transition-colors hover:decoration-blue-ink/80 dark:text-night-link dark:decoration-night-link/20 dark:hover:decoration-night-link/80';
+export const frame = 'mx-auto w-full md:min-w-site-frame-md lg:w-site-frame-lg xl:w-site-frame';
+export const rails = 'px-4 sm:px-6 md:px-12';
+export const outerGuides = 'pointer-events-none absolute inset-x-12 inset-y-0 hidden border-x border-current xl:block';
+export const sectionInset = 'px-4 md:px-12';
+export const sectionHeading = 'font-serif text-[1.4rem]/7 font-[390] text-title md:text-section-heading dark:font-[360] dark:text-night-title';
+export const focus = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-ink/50 dark:focus-visible:outline-white/50';
+export const skipLink = 'sr-only z-50 rounded-control bg-fd-popover px-4 py-2 text-fd-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 print:hidden';

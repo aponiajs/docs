@@ -1,11 +1,11 @@
-import { LandingNavigation } from '@/components/landing/LandingNavigation';
 import { LandingHero } from '@/components/landing/LandingHero';
+import { StackAdaptersBand } from '@/components/landing/StackAdaptersBand';
 import { LandingPrinciples } from '@/components/landing/LandingPrinciples';
 import { LandingNumbers } from '@/components/landing/LandingNumbers';
 import { LandingIndex } from '@/components/landing/LandingIndex';
 import { LandingStart } from '@/components/landing/LandingStart';
-import { LandingFooter } from '@/components/landing/LandingFooter';
-import { RevealOnScroll } from '@/components/landing/RevealOnScroll';
+import { FrameDivider } from '@/components/landing/FrameDivider';
+import { frame, outerGuides, rails } from '@/lib/ui';
 import { JsonLd } from '@/components/JsonLd';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 import type { Metadata } from 'next';
@@ -91,24 +91,21 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={softwareJsonLd} />
-      <a href="#main-content" className="mono-skip">
-        Skip to content
-      </a>
-      {/* Without JavaScript nothing observes the reveal state, so unhide. */}
-      <noscript>
-        <style>{
-          '[data-mono-reveal]{opacity:1 !important;transform:none !important}'
-        }</style>
-      </noscript>
-      <LandingNavigation />
-      <RevealOnScroll />
-      <main id="main-content" className="mono-root">
-        <LandingHero />
-        <LandingPrinciples />
-        <LandingNumbers />
-        <LandingIndex />
-        <LandingStart />
-        <LandingFooter />
+      <main id="main-content" tabIndex={-1} className={`${rails} relative focus:outline-none`}>
+        <span aria-hidden="true" className={`${outerGuides} text-rule dark:text-night-rule`} />
+        <div className={`${frame} border-x border-rule dark:border-night-rule`}>
+          <LandingHero />
+          <FrameDivider />
+          <StackAdaptersBand />
+          <FrameDivider />
+          <LandingPrinciples />
+          <FrameDivider />
+          <LandingIndex />
+          <FrameDivider />
+          <LandingNumbers />
+          <FrameDivider />
+          <LandingStart />
+        </div>
       </main>
     </>
   );

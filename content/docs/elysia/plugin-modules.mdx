@@ -112,9 +112,10 @@ export class AuthModule {}
 `imports` lists the modules whose exports the factory resolves against. A token
 that no imported module exports fails with `MISSING_PROVIDER` at compile time.
 
-<Callout type="warning" title="registerAsync is not an async provider">
-  Despite its name, `useFactory` must return the plugin synchronously.
-  Promise-based provider initialization is not implemented.
+<Callout type="info" title="Plugin factory timing">
+  `ElysiaPluginModule.registerAsync` runs its factory synchronously while
+  composing Elysia plugins at boot. For async DI providers, see
+  [Dependency injection](/docs/build/dependency-injection).
 </Callout>
 
 ## Keys and duplicate registration

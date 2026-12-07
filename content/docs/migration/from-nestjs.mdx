@@ -15,21 +15,20 @@ other. If you are still choosing rather than porting, read
 
 ## What ports and what does not
 
-| Nest concept | AponiaJS `0.6.0-alpha.18` |
+| Nest concept | AponiaJS `1.0.0` |
 | --- | --- |
 | Modules | Implemented with imports, controllers, providers, and exports. |
-| Singleton providers | Implemented. |
-| Class/value/factory/alias providers | Implemented synchronously. |
-| Decorated controllers | Implemented for all seven HTTP methods. |
+| Provider scopes | Singleton, request, and transient scopes implemented. |
+| Class/value/factory/alias providers | Implemented, including async factories. |
+| Decorated controllers | Implemented for all seven HTTP methods, versioning, and files. |
 | Request parameter decorators | Implemented, including named selection. |
-| Validation | Implemented as route schemas and `@Validation()` model classes, not pipes. |
-| Gateways | Implemented over native Elysia WebSockets, without Socket.IO semantics. |
-| Exception filters | Not implemented; throw `httpErrors.*` for Problem Details responses. |
-| Platform adapter | Elysia only. |
-| Guards/interceptors/filters/middleware runtime | Not implemented. |
-| Provider scopes and lifecycle hooks | Not implemented. |
-| Testing module and overrides | Not implemented. |
-| OpenAPI/auth/microservices | Not implemented. |
+| Validation | Route schemas (`Standard Schema`, TypeBox, Elysia `t`), `@Validation()` models, and pipes. |
+| Gateways | Implemented over native WebSockets across Elysia, Hono, and H3 (no Socket.IO). |
+| Guards, interceptors, pipes, filters | Implemented via `@UseGuards`, `@UseInterceptors`, `@UsePipes`, `@UseFilters`. |
+| Platform adapters | Elysia (default), Hono, H3, Serverless, and Nitro (experimental). |
+| Lifecycle hooks | Implemented (`onModuleInit`, `onApplicationBootstrap`, `onModuleDestroy`, `onApplicationShutdown`). |
+| Testing module and overrides | Implemented in `@aponiajs/testing` (`createTestApplication`, `overrideProvider`). |
+| OpenAPI, auth, GraphQL, microservices | Implemented in first-party `@aponiajs/*` packages. |
 
 ## Packages
 
@@ -55,7 +54,7 @@ import { AponiaFactory } from "@aponiajs/platform-elysia";
 </CodeCompare>
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
 ```
 
 ## Bootstrap
@@ -187,10 +186,10 @@ export class UserService {
 ```
 
 </CodeCompareSide>
-<CodeCompareSide label="AponiaJS" variant="after" note="No scopes exist. Every provider is a startup singleton.">
+<CodeCompareSide label="AponiaJS" variant="after" note="Supports Scope.DEFAULT, Scope.REQUEST, and Scope.TRANSIENT.">
 
 ```ts
-@Injectable()
+@Injectable({ scope: Scope.DEFAULT })
 export class UserService {
   findOne(id: string) {
     return { id };
@@ -230,8 +229,8 @@ constructor(@Inject("CONFIG") private readonly config: Config) {}
 </CodeCompareSide>
 </CodeCompare>
 
-Async factory providers do not port — `useFactory` is synchronous. See
-[providers](/docs/essentials/providers) and
+Async `useFactory` providers are also supported in `1.0.0`. See
+[Dependency injection](/docs/build/dependency-injection) and
 [tokens](/docs/essentials/tokens).
 
 ## Validation replaces pipes
@@ -297,7 +296,7 @@ export class HttpFilter implements ExceptionFilter {
 ```
 
 </CodeCompareSide>
-<CodeCompareSide label="AponiaJS" variant="after" note="RFC 9457 Problem Details, no filter layer.">
+<CodeCompareSide label="AponiaJS" variant="after" note="RFC 9457 Problem Details by default, plus @UseFilters() when customizing.">
 
 ```ts
 throw httpErrors.notFound("User not found");
@@ -313,8 +312,10 @@ throw httpErrors.notFound("User not found");
 </CodeCompareSide>
 </CodeCompare>
 
-There is no exception filter runtime. The response shape is the framework's,
-documented in [errors](/docs/essentials/errors).
+Built-in failures use RFC 9457 Problem Details out of the box, and `@Catch()`
+/ `@UseFilters()` let you reshape custom errors when needed. See
+[errors](/docs/essentials/errors) and
+[execution enhancers](/docs/build/enhancers).
 
 ## Gateways
 
@@ -354,11 +355,11 @@ acknowledgements, or Socket.IO clients — messages are a plain
 
 ## Guards, interceptors, and middleware
 
-These have no equivalent. Nothing ports; the behaviour is rewritten as an
-Elysia hook.
+`@UseGuards()`, `@UseInterceptors()`, `@UsePipes()`, `@UseFilters()`, and
+`AponiaMiddleware` port directly with the same decorator names.
 
 <CodeCompare>
-<CodeCompareSide label="NestJS" note="Four extension points around the handler.">
+<CodeCompareSide label="NestJS" note="Route enhancers applied on a controller.">
 
 ```ts
 @UseGuards(AuthGuard)
@@ -370,23 +371,24 @@ findAll() {
 ```
 
 </CodeCompareSide>
-<CodeCompareSide label="AponiaJS" variant="after" note="An Elysia hook installed through native access.">
+<CodeCompareSide label="AponiaJS" variant="after" note="Same decorators, compiled into the platform pipeline.">
 
 ```ts
-const application = await AponiaFactory.create(AppModule, {
-  configureNative: (elysia) =>
-    elysia.onBeforeHandle(({ request, status }) => {
-      if (!request.headers.get("authorization")) return status(401);
-    }),
-});
+@UseGuards(AuthGuard)
+@UseInterceptors(LoggingInterceptor)
+@Get()
+findAll() {
+  return this.service.findAll();
+}
 ```
 
 </CodeCompareSide>
 </CodeCompare>
 
-The hook is not part of the module graph and cannot be applied per controller
-method. Details in [native access](/docs/elysia/native-access) and
-[plugin modules](/docs/elysia/plugin-modules).
+Register enhancers as providers in the declaring module so constructor injection
+works. See [execution enhancers](/docs/build/enhancers) and
+[migrating from NestJS](/docs/build/migrating-from-nest) for the complete
+1.0.0 migration reference.
 
 ## Project layout
 
@@ -421,8 +423,9 @@ src/
 </CodeCompareSide>
 </CodeCompare>
 
-<Callout type="warn" title="Do the gap analysis before scheduling">
-  [Current limitations](/docs/project/current-limitations) lists every runtime
-  feature that is missing. Guards, interceptors, filters, middleware, provider
-  scopes, lifecycle hooks, and the testing module are all on it.
+<Callout type="info" title="Full 1.0.0 migration guide">
+  For the complete `1.0.0` NestJS migration contract — including guards,
+  interceptors, pipes, filters, testing, and configuration — see
+  [Migrating from NestJS](/docs/build/migrating-from-nest) and
+  [Current limitations](/docs/project/current-limitations).
 </Callout>

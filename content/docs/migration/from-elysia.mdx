@@ -15,7 +15,7 @@ same process.
 Add the platform packages:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
 ```
 
 ## Bootstrap
@@ -32,12 +32,18 @@ new Elysia().use(users).use(orders).listen(3000);
 </CodeCompareSide>
 <CodeCompareSide label="AponiaJS" variant="after" note="A root module is the composition root; the factory builds the application from it.">
 
-```ts
+```ts title="src/app.module.ts"
 import { Module } from "@aponiajs/common";
-import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { UserModule } from "./users/user.module.ts";
+import { OrderModule } from "./orders/order.module.ts";
 
 @Module({ imports: [UserModule, OrderModule] })
-class AppModule {}
+export class AppModule {}
+```
+
+```ts title="src/main.ts"
+import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { AppModule } from "./app.module.ts";
 
 const application = await AponiaFactory.create(AppModule);
 await application.listen(3000);
@@ -113,28 +119,30 @@ const users = new Elysia()
 </CodeCompareSide>
 <CodeCompareSide label="AponiaJS" variant="after" note="Constructed once at startup, injected where declared.">
 
-```ts
+```ts title="src/users/user.repository.ts"
 @Injectable()
-class UserRepository {
+export class UserRepository {
   find(id: string) {
     return { id };
   }
 }
+```
 
+```ts title="src/users/user.module.ts"
 @Module({
   controllers: [UserController],
   providers: [UserRepository],
   exports: [UserRepository],
 })
-class UserModule {}
+export class UserModule {}
 ```
 
 </CodeCompareSide>
 </CodeCompare>
 
-`state` and `derive` have no direct equivalent. Per-request derivation stays in
-Elysia, because [providers](/docs/essentials/providers) are singletons and
-there are no request-scoped providers yet.
+For per-request state, you can use `Scope.REQUEST` providers (see
+[Dependency injection](/docs/build/dependency-injection)) or Elysia's native
+`derive` with [typed plugin context](/docs/elysia/plugin-context).
 
 ## Validation ports unchanged
 

@@ -97,20 +97,29 @@ static inference boundary.
 Graph and container failures happen while the application is being created.
 Assert the `code`, never the message:
 
-```ts
-import { expect, test } from "bun:test";
-import { Injectable, Module } from "@aponiajs/common";
-import { AponiaFactory } from "@aponiajs/platform-elysia";
+```ts title="src/broken/broken.service.ts"
+import { Injectable } from "@aponiajs/common";
 
-class MissingDependency {}
+export class MissingDependency {}
 
 @Injectable()
-class BrokenService {
+export class BrokenService {
   constructor(readonly dependency: MissingDependency) {}
 }
+```
+
+```ts title="src/broken/broken.module.ts"
+import { Module } from "@aponiajs/common";
+import { BrokenService } from "./broken.service.ts";
 
 @Module({ providers: [BrokenService] })
-class BrokenModule {}
+export class BrokenModule {}
+```
+
+```ts title="test/broken.spec.ts"
+import { expect, test } from "bun:test";
+import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { BrokenModule } from "../src/broken/broken.module.ts";
 
 test("reports a stable graph error code", async () => {
   await expect(

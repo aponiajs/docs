@@ -1,0 +1,14 @@
+{
+  "title": "Services",
+  "pages": [
+    "index",
+    "auth",
+    "database",
+    "devtools",
+    "graphql",
+    "mcp",
+    "microservices",
+    "openapi",
+    "queues"
+  ]
+}

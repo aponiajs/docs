@@ -49,25 +49,22 @@ request. `seo:check` reads the built `out/` directory, so build first.
 
 | Route | Source | Notes |
 | --- | --- | --- |
-| `/` | `app/(home)` | Landing page, five numbered sections |
+| `/` | `app/(home)` | Landing page with framework demos, benchmarks, and quickstart |
 | `/docs/*` | `content/docs` | Documentation, generated from MDX |
 | `/research.md` | `public` | Technical report on framework overhead, served as a static asset |
 | `/llms.txt`, `/llms-full.txt` | `app/llms*` | Plain-text discovery for AI tools |
 
 ## Design system
 
-One monochrome system across every surface: white stock, black ink, greys for
-recession, no hue. Hierarchy comes from size, weight, hairline rules, and
-inverted blocks rather than colour.
+The site uses the technical publication style in [DESIGN.md](./DESIGN.md)
+with AponiaJS branding, warm Light surfaces, slate Dark surfaces, and a blue accent.
+IBM Plex Serif sets headings, iA Writer Quattro sets prose and controls, and
+Lilex sets code and technical labels. Font licenses are in `public/fonts/`.
 
-Tokens live in `@theme` in `app/global.css` and are consumed as Tailwind
-utilities: `bg-stock`, `text-ink`, `text-ink-faint`, `border-rule`,
-`font-mark`, `ease-editorial`. The documentation additionally reads
-`--color-fd-*` variables, which fumadocs requires.
-
-Route stylesheets hold only what utilities cannot express: CSS counters for the
-numbering, generated content on rails and cues, keyframes, `:has()` selectors,
-and the open-state choreography of the mega menu and the mobile sheet.
+Shared tokens live in `app/global.css`. Components consume them through
+Tailwind utilities such as `bg-paper`, `border-rule`, `font-serif`, and
+`dark:bg-night`. The documentation also uses Fumadocs theme variables.
+Compile the component preview stylesheet with `bun .design-sync/build-css.mjs`.
 
 ## Repository layout
 

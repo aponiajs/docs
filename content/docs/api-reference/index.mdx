@@ -1,11 +1,12 @@
 ---
 title: API reference
-description: Navigate the public exports of AponiaJS 0.6.0-alpha.18.
+description: Navigate the public exports of AponiaJS 1.0.0.
 ---
 
-This reference covers exports from the public package barrels at source commit
-[`a3ab9ff`](https://github.com/aponiajs/aponiajs/tree/a3ab9ff2f7fdc5571a5f8134c3c1e5eb8eb7de30).
-Private source helpers are intentionally excluded.
+This reference covers core package barrels for AponiaJS `1.0.0`. For the full
+39-package index synced directly from the framework repository, see
+[Reference · API](/docs/reference/api) and
+[Reference · Packages](/docs/reference/packages).
 
 <Cards>
   <Card title="@aponiajs/common" description="Decorators, parameters, schemas, providers, tokens, errors, and logging." href="/docs/api-reference/common" />
@@ -16,7 +17,7 @@ Private source helpers are intentionally excluded.
   <Card title="@aponiajs/cli API" description="Programmatic parser and generator exports." href="/docs/api-reference/cli-programmatic-api" />
 </Cards>
 
-<Callout type="warning" title="Pre-1.0 reference">
-  `0.y.z` releases are initial development versions. Confirm the installed
-  package version when an export differs from this reference.
+<Callout type="info" title="1.0.0 public surface">
+  From `1.0.0`, package exports are guarded by `docs/public-api.json` and follow
+  Semantic Versioning. See [Stability and the Public API](/docs/reference/stability).
 </Callout>

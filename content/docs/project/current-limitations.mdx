@@ -1,71 +1,47 @@
 ---
 title: Current limitations
-description: Separate implemented AponiaJS behavior from CLI scaffolds and roadmap features.
+description: Clear boundaries and deliberate non-goals in the AponiaJS 1.0.0 release.
 ---
 
-<Callout type="warning" title="Not recommended for production">
-  AponiaJS is experimental pre-1.0 software. Evaluate the source and current
-  issue tracker before adopting it for a long-lived workload.
-</Callout>
+Deliberate boundaries in AponiaJS `1.0.0` (`latest`). All 39 publishable packages are
+complete and tested; the items below record deliberate boundaries and opt-in
+requirements rather than missing core runtime features.
 
-Reviewed against `0.6.0-alpha.18`.
+## Runtime & platform boundaries
 
-## Implemented
+- **No Express or Fastify adapters**: Elysia (`2.0.0-rc.4`) is the default HTTP
+  platform, with Hono and H3 as first-class platforms and Serverless/Nitro as
+  delivery adapters.
+- **Native WebSockets only**: WebSocket gateways run on native platform sockets
+  (Elysia/Bun sockets, `hono/bun`, or `crossws`). Socket.IO namespaces,
+  adapter-managed rooms, and acknowledgement callbacks are not emulated.
+- **Experimental Nitro delivery**: `@aponiajs/nitro` targets Nitro 3 RC and is
+  classified as experimental in [Stability](/docs/reference/stability).
+- **Exact Elysia peer pin**: `@aponiajs/platform-elysia` pins `elysia` to
+  `2.0.0-rc.4`. See [Elysia compatibility](/docs/platforms/elysia-compatibility).
 
-- decorated modules, controllers, and the seven HTTP method decorators;
-- request parameter decorators — `@Body`, `@Query`, `@Param`, `@Headers`,
-  `@Cookie`, `@Ctx`, `@Req`, and `@Res` — in whole and named forms;
-- route validation with Standard Schema validators (Zod, ArkType, Valibot) and
-  platform-native TypeBox or Elysia `t` validators across the `body`, `query`,
-  `params`, `headers`, `cookie`, and `response` slots, as raw validators or as
-  `@Validation()` model classes;
-- RFC 9457 Problem Details responses thrown with `httpError` and `httpErrors`;
-- WebSocket gateways with `@WebSocketGateway`, `@SubscribeMessage`,
-  `@MessageBody`, `@ConnectedSocket`, `@WebSocketServer`, and the connection,
-  disconnect, and init lifecycle interfaces;
-- singleton class, value, factory, and alias providers;
-- class and explicit-token constructor injection;
-- module imports, exports, re-exports, and graph diagnostics;
-- Elysia application creation, in-process handling, listening, URL access, and
-  closing;
-- direct native Elysia application creation with `AponiaFactory.createNative`;
-- native Elysia configuration and low-level controller escape hatches;
-- static and DI-configured Elysia plugin modules, plus `defineElysiaPlugin` and
-  the typed `ElysiaRouteContext`;
-- statically composed native route types for Eden Treaty, plus direct
-  bootstrap registration for decorated routes;
-- Elysia `aot` and `precompile` policy exposed through application options;
-- system, JSON, filtered, and custom logging;
-- project and component generation, including REST resource validation models.
+## Stateful & distributed boundaries
 
-## Not implemented
+- **Built-in stores are process-local**: default stores for cache, sessions,
+  rate limiting, auth refresh/revocation, idempotency, queue, and outbox live
+  in-memory for single-process use. Install `@aponiajs/redis` (or supply a
+  custom durable store) for multi-replica deployments.
+- **Broker provisioning is external**: `@aponiajs/microservices` ships nine
+  broker transports (NATS, MQTT, RabbitMQ, Kafka, Redis Streams, SQS, Pub/Sub,
+  Service Bus, plus in-memory/CBOR), and never provisions topics, queues, or
+  subscriptions automatically.
+- **Database pools belong to the app**: `@aponiajs/database` wraps your Drizzle
+  instance for transactions, repositories, and SQL migrations without owning
+  the driver pool or dialect.
 
-- runtime guards, interceptors, exception filters, or middleware;
-- framework-owned mapping of native validation failures, which still come from
-  Elysia as `422`, or a serialization and unknown-field policy;
-- async provider factories, lifecycle hooks, and non-singleton scopes;
-- testing modules or provider overrides;
-- OpenAPI generation, decorator-wide Eden Treaty inference, and a build-time
-  module compiler;
-- built-in configuration, secrets, authentication, authorization, or rate
-  limiting;
-- GraphQL or microservice platform packages, and the WebSocket work that
-  follows the gateway preview: handshake authentication, per-message schema
-  policy, origin and connection limits, request scopes, and a
-  transport-neutral adapter SPI.
+## Tooling & protocol boundaries
 
-## CLI scaffolds are not runtime features
+- **MCP protocol coverage**: `@aponiajs/mcp` supports the `2024-11-05` through
+  `2025-11-25` handshakes and `server/discover`; full `2026-07-28` multi
+  round-trip and cache-hint extensions are not claimed.
+- **Opt-in strict codegen**: `strictCodegen` remains opt-in rather than the
+  default build setting.
 
-The CLI can create files named guard, filter, interceptor, middleware, pipe,
-resolver, and non-REST resource transports. These are standalone scaffolds, not
-classes wired into an implemented runtime contract.
-
-REST resources are the exception: their generated controller, service, module,
-`<name>.model.ts` validation models, and entity run against the implemented
-runtime. Generated gateways and WebSocket resources are implemented too — they
-mount on the native socket runtime.
-
-See [status and roadmap](/docs/project/status-and-roadmap) for the milestone
-each planned capability belongs to, and
-[compare frameworks](/docs/compare) for the stable alternatives that implement
-what is missing here.
+See [Feature status](/docs/reference/feature-status) for the full 39-package
+completeness matrix and [Compare frameworks](/docs/compare) when evaluating
+alternatives.

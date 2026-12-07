@@ -43,11 +43,11 @@ runtime.
 ## At a glance
 
 <CompareMatrix
-  a="AponiaJS 0.6.0-alpha.18"
+  a="AponiaJS 1.0.0"
   b="Hono"
   rows={[
     { feature: 'Runtime', a: { status: 'no', text: 'Bun only' }, b: { status: 'yes', text: 'Workers, Deno, Bun, Node, Lambda, others' } },
-    { feature: 'Maturity', a: { status: 'no', text: 'Alpha' }, b: { status: 'yes', text: 'Stable' } },
+    { feature: 'Maturity', a: { status: 'partial', text: '1.0.0 SemVer; newer ecosystem' }, b: { status: 'yes', text: 'Stable' } },
     { feature: 'Size', a: { status: 'partial', text: 'Framework plus Elysia' }, b: { status: 'yes', text: 'Very small' } },
     { feature: 'Composition', a: { status: 'info', text: 'Module graph with imports and exports' }, b: { status: 'info', text: 'app.route() and middleware' } },
     { feature: 'Dependency injection', a: { status: 'yes', text: 'Constructor injection with a container' }, b: { status: 'no', text: 'c.set and c.get, or your own' } },
@@ -105,8 +105,8 @@ way. It just does not have an opinion about how, and it has no container.
 Neither framework generates code. Hono RPC infers a client from the app type;
 [Eden Treaty](/docs/elysia/eden-treaty) infers one from the composed Elysia
 routes. The AponiaJS caveat is worth knowing before you plan around it:
-decorator-wide Eden inference is not implemented, so full client types come
-from statically composed native routes. It is in
+decorator-wide Eden inference is not enabled by default, so full client types
+come from statically composed native routes. See
 [current limitations](/docs/project/current-limitations).
 
 ## Which one to pick
@@ -125,8 +125,8 @@ from statically composed native routes. It is in
 - Bun is the only deployment target and that will not change;
 - you want modules, controllers, and constructor injection rather than
   assembling a convention;
-- Elysia is already the server;
-- alpha software is acceptable for this codebase.
+- Elysia, Hono, or H3 on Bun fits your deployment model;
+- you want Nest-style modules, DI, and enhancers instead of assembling conventions by hand.
 
 </Choice>
 </ChoiceCards>

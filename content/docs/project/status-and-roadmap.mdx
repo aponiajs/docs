@@ -1,111 +1,42 @@
 ---
 title: Status and roadmap
-description: Implemented, experimental, and planned AponiaJS capabilities at the 0.6.0-alpha.18 source baseline.
+description: Implemented capabilities, completeness matrix, and known boundaries at the AponiaJS 1.0.0 release.
 ---
 
-<Callout title="Experimental software">
-  AponiaJS `0.6.0-alpha.18` is an initial-development release. It is not
-  recommended for production workloads, and its public API may change before
-  1.0.
+<Callout type="info" title="AponiaJS 1.0.0 (latest)">
+  AponiaJS `1.0.0` is published across all 39 packages on npm under `latest`.
+  See [Feature status](/docs/reference/feature-status) and
+  [Stability and the Public API](/docs/reference/stability) for the exact
+  package-by-package contract.
 </Callout>
 
-## Implemented
+## Implemented in 1.0.0
 
-The current source implements:
+- **Core & DI**: decorated modules, strict visibility, singleton/request/transient scopes, async factories, dynamic modules, explicit tokens, and `@aponiajs/compiler` runtime invariants;
+- **HTTP & Routing**: `@Controller()`, all HTTP methods, request parameter decorators, Standard Schema + TypeBox validation, `@Validation()` models, versioning, files & downloads, Blade views (`@aponiajs/view`), and RFC 9457 Problem Details errors;
+- **Execution pipeline**: guards (`CanActivate`), interceptors (`Interceptor`), pipes, middleware, and exception filters (`ExceptionFilter`);
+- **Multi-platform hosts**: `@aponiajs/platform-elysia` (default, Elysia `2.0.0-rc.4`), `@aponiajs/platform-hono`, `@aponiajs/platform-h3`, `@aponiajs/serverless` (Web Fetch & AWS Lambda), and experimental `@aponiajs/nitro`;
+- **WebSockets & Native Elysia**: WebSocket gateways, static Eden Treaty route inference, native Elysia plugins, and typed plugin context;
+- **Enterprise & Services**: `@aponiajs/auth`, `@aponiajs/database`, `@aponiajs/queue`, `@aponiajs/microservices` (CBOR + 9 broker transports), `@aponiajs/openapi`, `@aponiajs/graphql`, `@aponiajs/mcp`, `@aponiajs/devtools`, `@aponiajs/config`, `@aponiajs/cache`, `@aponiajs/redis`, `@aponiajs/metrics`, `@aponiajs/opentelemetry`, `@aponiajs/idempotency`, `@aponiajs/security`, `@aponiajs/session`, `@aponiajs/rate-limit`, `@aponiajs/cors`, `@aponiajs/compression`, `@aponiajs/cron`, `@aponiajs/events`, `@aponiajs/cqrs`, `@aponiajs/http`, `@aponiajs/mapped-types`, `@aponiajs/serve-static`, `@aponiajs/terminus`, and `@aponiajs/testing`;
+- **CLI & Agent surface**: `aponia new`, `aponia generate`, `aponia dev`, `aponia build`, `aponia manifest`, `aponia mcp`, `aponia agent init`, `aponia library check`, and `@aponiajs/schematics`.
 
-- decorated modules with imports, controllers, providers, and exports;
-- `@Controller()` and the GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS
-  method decorators;
-- request parameter decorators for body, query, params, headers, cookies, the
-  native request, response settings, and the whole context;
-- route validation through Standard Schema and platform-native validators
-  across the `body`, `query`, `params`, `headers`, and `response` slots;
-- singleton class, value, factory, and alias providers;
-- class injection and explicit typed injection tokens;
-- module graph validation for cycles, duplicates, missing providers, invalid
-  exports, and ambiguous providers;
-- managed `AponiaFactory.create()` and native `AponiaFactory.createNative()`
-  bootstrap paths on the Elysia platform;
-- application `handle`, `listen`, `getUrl`, `getNativeApplication`, and `close`
-  methods;
-- native Elysia configuration, module-imported Elysia plugins, and typed plugin
-  context through `ElysiaRouteContext`;
-- statically composed native plugin and controller-descriptor route types for
-  Eden Treaty;
-- bootstrap-compiled decorated route invokers, direct root registration, and
-  explicit Elysia `aot` / `precompile` policy;
-- named validation-model classes through `@Validation()`, accepted in every
-  route slot including `cookie`, with status-specific response maps;
-- `HttpError`, `httpError`, and `httpErrors` for RFC 9457 Problem Details
-  responses on deliberately thrown application failures;
-- WebSocket gateways with provider registration, message, socket, server, and
-  lifecycle decorators over the native Elysia and Bun socket runtime;
-- structured system logging, JSON logging, level filtering, and custom loggers;
-- project generation and the complete CLI file-schematic catalog, including
-  REST resource validation models.
+## Known boundaries
 
-“Complete schematic catalog” describes generated file shapes. It does not mean
-every generated Nest-style capability is implemented by the runtime.
+- Distributed stores for cache, rate-limit, session, auth, idempotency, and cron locks are opt-in via `@aponiajs/redis`; built-in defaults are process-local.
+- Express and Fastify MVC adapters are not provided; Elysia, Hono, and H3 are the first-class HTTP platforms.
+- WebSocket gateways use native platform sockets without Socket.IO room/namespace emulation.
+- `@aponiajs/nitro` remains experimental while Nitro 3 is an RC.
+- `strictCodegen` remains opt-in rather than the default.
 
-## Not implemented
+See the authoritative upstream trackers:
 
-The runtime does not provide:
-
-- runtime guards, interceptors, middleware, or exception filters;
-- framework-owned mapping of native validation failures, or a serialization
-  and unknown-field policy;
-- async providers or request and transient provider scopes;
-- lifecycle hooks or graceful drain coordination;
-- testing modules or provider overrides;
-- configuration, authentication, authorization, or rate-limiting packages;
-- OpenAPI generation or decorator-wide Eden Treaty inference;
-- a build-time module and route compiler;
-- GraphQL or microservice platforms, and the transport-neutral adapter SPI,
-  handshake authentication, per-message schema policy, and connection limits
-  that follow the WebSocket preview.
-
-CLI output for these areas is scaffold-only.
-
-## Milestones
-
-The source roadmap tracks 28 items across six milestones: 11 completed, 4 in
-progress, and 13 planned (`47.50%` overall):
-
-| Milestone | Target | Status |
-| --- | --- | --- |
-| Foundation alpha | `0.3.0` | Completed |
-| Developer experience | `0.3.17` | Completed |
-| Release quality | `0.5.0` | In progress |
-| Runtime maturity | `0.7.0` | In progress |
-| Production capabilities | `1.0.0` | Planned |
-| Post-1.0 ecosystem | `1.1.0` | Planned |
-
-Active workstreams are foundation stabilization, dependency maintenance, native
-Elysia plugin type inference, and validation, errors, and serialization — the
-last at 45% after validation models and Problem Details errors landed. The
-Elysia WebSocket gateway preview is complete, which moves runtime maturity to
-36.67% across six items. Static native route composition is implemented;
-decorator-wide inference remains part of the native-plugin workstream. Async
-lifecycle and provider scopes, the platform and HTTP package split, and full
-Elysia lifecycle conformance remain planned.
-
-Use the source implementation and package exports as the authority for current
-behavior:
-
+- [Feature status](/docs/reference/feature-status)
+- [Support and release lifetime](/docs/reference/support)
 - [AponiaJS source repository](https://github.com/aponiajs/aponiajs)
-- [Roadmap at the audited commit](https://github.com/aponiajs/aponiajs/blob/a3ab9ff2f7fdc5571a5f8134c3c1e5eb8eb7de30/ROADMAP.md)
-- [Learning path at the audited commit](https://github.com/aponiajs/aponiajs/blob/a3ab9ff2f7fdc5571a5f8134c3c1e5eb8eb7de30/docs/learn/README.md)
+- [Roadmap on GitHub](https://github.com/aponiajs/aponiajs/blob/tanya/ROADMAP.md)
 
 ## Benchmark status
 
-The benchmark suite was removed from `main` at commit `61f9d69` during the
-`0.3.22` cycle, and the current source still contains no runnable benchmark
-command.
-
-Previously published benchmark artifacts are historical snapshots. They depend
-on their Bun version, runner, workload, duration, and source revision and must
-not be presented as current production-capacity guarantees. Compare values only
-within the same published dataset.
-
-See [packages and versioning](/docs/project/packages-and-versioning) before installing a
-release.
+The benchmark suite was removed from `main` during the `0.3.22` cycle, and
+previously published benchmark artifacts remain historical snapshots. See
+[Benchmark archive](/docs/benchmark) and [Interpreting results](/docs/benchmark/interpreting-results).

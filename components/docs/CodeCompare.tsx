@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
  */
 export function CodeCompare({ children }: { children: ReactNode }) {
   return (
-    <div className="my-6 grid items-start gap-4 lg:grid-cols-2">{children}</div>
+    <div className="my-6 grid items-start gap-3 lg:grid-cols-2">{children}</div>
   );
 }
 
@@ -27,8 +27,6 @@ export function CodeCompareSide({
 
   return (
     <div className="grid min-w-0 grid-rows-[auto_auto_1fr] gap-2">
-      {/* Same green as "implemented" in the comparison matrix: on these pages
-          it always means "this is the AponiaJS side". */}
       <p
         className="m-0 flex items-center gap-2 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-fd-muted-foreground uppercase"
       >
@@ -36,7 +34,7 @@ export function CodeCompareSide({
           aria-hidden="true"
           className={`inline-block size-1.5 rounded-full ${
             isAfter
-              ? 'bg-emerald-600/80 dark:bg-emerald-400/80'
+              ? 'bg-fd-primary'
               : 'bg-fd-muted-foreground/50'
           }`}
         />

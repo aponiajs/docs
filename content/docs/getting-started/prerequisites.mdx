@@ -1,12 +1,12 @@
 ---
 title: Prerequisites
-description: Runtime, package, and TypeScript requirements for the AponiaJS alpha releases.
+description: Runtime, package, and TypeScript requirements for AponiaJS 1.0.0.
 ---
 
 ## Bun
 
-AponiaJS is Bun-first. The `0.6.0-alpha.18` source baseline and generated
-applications pin Bun `1.3.14`:
+AponiaJS is Bun-first. The `1.0.0` release and generated applications pin Bun
+`1.4.5`:
 
 ```bash
 bun --version
@@ -20,24 +20,26 @@ Node.js is not the primary runtime target.
 A decorated HTTP application uses:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
 ```
 
 - `@aponiajs/common` provides decorators, request parameter decorators, route
-  schema contracts, tokens, provider helpers, errors, and logging.
-- `@aponiajs/platform-elysia` provides `AponiaFactory`, the Elysia application
-  adapter, plugin modules, and the typed Elysia route context.
-- `elysia` is a peer dependency of the platform package (`^1.4.29`).
+  schema contracts, enhancers, tokens, provider helpers, errors, and logging.
+- `@aponiajs/platform-elysia` provides `AponiaFactory`, the default Elysia
+  application adapter, plugin modules, and the typed Elysia route context.
+- `elysia` is a peer dependency of the Elysia platform package (`2.0.0-rc.4`),
+  with `typebox` (`^1.4.6`) as Elysia 2's peer.
 
 <Callout title="Do not bootstrap from core">
-  `AponiaFactory` is exported by `@aponiajs/platform-elysia`, not
-  `@aponiajs/core`. Most HTTP applications receive core transitively and should
-  not install it directly.
+  `AponiaFactory` is exported by your HTTP platform package
+  (`@aponiajs/platform-elysia`, `@aponiajs/platform-hono`, or
+  `@aponiajs/platform-h3`), not `@aponiajs/core`. Most HTTP applications receive
+  core transitively and should not install it directly.
 </Callout>
 
-Every public package is published to the npm `alpha` distribution tag; `latest`
-is reserved for the first stable release. Keep all AponiaJS packages on the same
-version — the public packages are released with synchronized versions.
+All 39 publishable packages ship together on npm under `latest` (`1.0.0`). Keep
+all AponiaJS packages on the same version — the public packages are released
+with synchronized versions.
 
 ## ESM and TypeScript
 
@@ -82,19 +84,16 @@ only when you want one:
 bun add zod
 ```
 
-## Current runtime boundary
+## Current runtime capabilities
 
-The implemented release supports decorated modules and HTTP routes, request
-parameter decorators, route validation, singleton providers, explicit tokens,
-module imports and exports, native Elysia plugins with typed context,
-managed application lifecycle methods, direct native Elysia bootstrap, static
-Eden Treaty types for descriptor-authored routes, configurable Elysia route
-composition, WebSocket gateways, Problem Details errors, and logging.
+AponiaJS `1.0.0` supports decorated modules and HTTP routes, request parameter
+decorators, route validation, guards, interceptors, pipes, exception filters,
+singleton/request/transient provider scopes, async factories, lifecycle hooks,
+multi-platform HTTP adapters (Elysia, Hono, H3, Serverless, Nitro), native
+Elysia plugins with typed context, static Eden Treaty types, WebSocket gateways,
+Problem Details errors, testing modules, OpenAPI, GraphQL, MCP, Devtools, auth,
+database, queues, microservices, and structured logging.
 
-Runtime guards and interceptors, middleware, exception filters, request or
-transient provider scopes, async provider factories, lifecycle hooks, testing
-modules, OpenAPI, decorator-wide Eden inference, authentication, GraphQL, and
-microservice transports are not implemented.
-
-See [project status](/docs/project/status-and-roadmap) for the complete supported
-and planned boundary.
+See [Feature status](/docs/reference/feature-status) and
+[Current limitations](/docs/project/current-limitations) for the complete
+package matrix and deliberate boundaries.

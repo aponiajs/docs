@@ -71,11 +71,10 @@ route slots. GraphQL and microservice resources generate a transport scaffold,
 and a `ws` resource generates a provider-registered WebSocket gateway with one
 `@SubscribeMessage()` handler per CRUD operation.
 
-<Callout title="GraphQL and microservice transports are scaffolds">
-  GraphQL and microservice transports are not implemented by the runtime. Those
-  resources generate a class with conventional method names that no platform
-  package discovers. REST and WebSocket resources are runnable: their handlers
-  use the request parameter or gateway decorators the runtime discovers.
+<Callout type="info" title="Pair GraphQL and microservice resources with their runtime packages">
+  REST and WebSocket resources run out of the box with `@aponiajs/common` and
+  your HTTP platform. For GraphQL and microservice resources, install and wire
+  `@aponiajs/graphql` or `@aponiajs/microservices` in your application module.
 </Callout>
 
 See [schematics](/docs/cli/schematics) for the complete catalog and

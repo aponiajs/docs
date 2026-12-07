@@ -1,0 +1,62 @@
+---
+title: "Platforms"
+description: "Write your AponiaJS modules, controllers, and gateways once — run them on Elysia, Hono, H3, Nitro, or Serverless."
+---
+
+Every AponiaJS application uses the **same classes and decorators**
+(`@Module`, `@Controller`, `@Injectable`, `@WebSocketGateway`) from
+`@aponiajs/common`. What changes per platform is only the **one-line bootstrap
+package** you import in `main.ts`.
+
+## One codebase, three HTTP platforms
+
+| Platform | Best when… |
+| --- | --- |
+| **Elysia** (default) | You want the default Bun experience, native Elysia plugins, and Eden Treaty end-to-end types. |
+| **Hono** | You already use Hono middleware or want to embed Aponia inside a Hono router (`toHonoPlatformHandler`). |
+| **H3** | You prefer UnJS / H3 or plan to deploy inside a Nitro server route (`toNitroHandler`). |
+
+Not sure which to pick? **Start with Elysia** — it is the default in
+`bun create aponia` and supports every feature in AponiaJS.
+
+## Deployment adapters (Nitro & Serverless)
+
+**Nitro** (`@aponiajs/nitro`) and **Serverless** (`@aponiajs/serverless`) are
+not separate frameworks to learn. They simply forward requests from Nitro,
+Cloudflare Workers, Web Fetch, or AWS Lambda into your already-booted Aponia
+application.
+
+## Guides in this section
+
+<Cards>
+  <Card
+    title="Platforms & adapters (Elysia, Hono, H3, Nitro)"
+    description="Switch between runtimes with tabs and copy-paste startup examples."
+    href="/docs/platforms/adapters"
+  />
+  <Card
+    title="WebSocket gateways"
+    description="Write one @WebSocketGateway() class and see the runtime socket API per platform."
+    href="/docs/platforms/websockets"
+  />
+  <Card
+    title="Platform parity"
+    description="What works identically everywhere vs. Elysia-only capabilities."
+    href="/docs/platforms/platform-parity"
+  />
+  <Card
+    title="Native Elysia plugins"
+    description="Mount Elysia plugins inside modules with typed route context."
+    href="/docs/platforms/native-plugins"
+  />
+  <Card
+    title="End-to-end types with Eden Treaty"
+    description="Share exact route types between your Elysia API and frontend."
+    href="/docs/platforms/eden-treaty"
+  />
+  <Card
+    title="Elysia compatibility"
+    description="Check supported Elysia versions and migration notes."
+    href="/docs/platforms/elysia-compatibility"
+  />
+</Cards>

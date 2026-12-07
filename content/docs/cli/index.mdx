@@ -9,12 +9,11 @@ The CLI is published as `@aponiajs/cli` and exposes the `aponia` binary.
 ## Install
 
 ```bash
-bun add --global @aponiajs/cli@alpha
+bun add --global @aponiajs/cli
 aponia --version
 ```
 
-Every public package is published to the npm `alpha` distribution tag; `latest`
-is reserved for the first stable release.
+Every public package ships together on npm under `latest` (`1.0.0`).
 
 ## Commands
 
@@ -60,9 +59,9 @@ aponia version
   />
 </Cards>
 
-<Callout title="Generator support is not runtime support">
-  The CLI can generate familiar Nest-style file shapes for capabilities the
-  runtime does not execute yet. Guards, interceptors, middleware, filters,
-  GraphQL, and microservices are scaffolds only. Modules, controllers,
-  services, providers, gateways, and REST and WebSocket resources are runnable.
+<Callout type="info" title="CLI & runtime packages">
+  Generated modules, controllers, services, guards, interceptors, pipes,
+  filters, REST resources, and WebSocket gateways run on `@aponiajs/common` and
+  your HTTP platform package. GraphQL and microservice resources pair with the
+  first-party `@aponiajs/graphql` and `@aponiajs/microservices` packages.
 </Callout>

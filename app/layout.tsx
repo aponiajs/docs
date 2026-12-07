@@ -1,4 +1,4 @@
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { SiteProvider } from '@/components/site/SiteProvider';
 import './global.css';
 import type { Metadata, Viewport } from 'next';
 import { JsonLd } from '@/components/JsonLd';
@@ -25,21 +25,9 @@ export const metadata: Metadata = {
   keywords: [...siteConfig.keywords],
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: [
-      {
-        url: siteConfig.logo,
-        type: 'image/png',
-        sizes: '1024x1024',
-      },
-    ],
-    shortcut: [siteConfig.logo],
-    apple: [
-      {
-        url: siteConfig.logo,
-        type: 'image/png',
-        sizes: '1024x1024',
-      },
-    ],
+    icon: [{ url: '/brand/aponiajs-32.png', type: 'image/png', sizes: '32x32' }],
+    shortcut: ['/brand/aponiajs-32.png'],
+    apple: [{ url: '/brand/aponiajs-180.png', type: 'image/png', sizes: '180x180' }],
   },
   openGraph: {
     type: 'website',
@@ -86,11 +74,11 @@ export const viewport: Viewport = {
   themeColor: [
     {
       media: '(prefers-color-scheme: light)',
-      color: '#ffffff',
+      color: '#f4f4f2',
     },
     {
       media: '(prefers-color-scheme: dark)',
-      color: '#0f0f0f',
+      color: '#101115',
     },
   ],
 };
@@ -153,22 +141,15 @@ const websiteJsonLd = {
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className="flex min-h-[100dvh] flex-col">
+    <html
+      lang="en"
+      className="scroll-pt-24 [scrollbar-gutter:stable] has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-dvh flex-col bg-paper font-sans text-copy antialiased selection:bg-blue-wash selection:text-blue-text dark:bg-night dark:text-night-copy dark:selection:bg-night-blue-hover dark:selection:text-night-blue-text">
         <JsonLd data={websiteJsonLd} />
-        <RootProvider
-          search={{
-            options: {
-              type: 'static',
-            },
-          }}
-          theme={{
-            defaultTheme: 'dark',
-            enableSystem: true,
-          }}
-        >
-          {children}
-        </RootProvider>
+        <SiteProvider>{children}</SiteProvider>
       </body>
     </html>
   );

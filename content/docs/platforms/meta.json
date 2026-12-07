@@ -1,0 +1,14 @@
+{
+  "title": "Platforms",
+  "pages": [
+    "index",
+    "adapters",
+    "websockets",
+    "platform-parity",
+    "---Elysia-only features---",
+    "native-plugins",
+    "eden-treaty",
+    "elysia-compatibility",
+    "introspection"
+  ]
+}

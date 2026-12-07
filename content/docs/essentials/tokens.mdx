@@ -10,12 +10,19 @@ A token identifies a provider. AponiaJS supports:
 
 ## Class injection
 
-```ts
+```ts title="src/greeting/greeting.service.ts"
+import { Injectable } from "@aponiajs/common";
+
 @Injectable()
-class GreetingService {}
+export class GreetingService {}
+```
+
+```ts title="src/app.controller.ts"
+import { Controller } from "@aponiajs/common";
+import { GreetingService } from "./greeting/greeting.service.ts";
 
 @Controller()
-class AppController {
+export class AppController {
   constructor(private readonly greetings: GreetingService) {}
 }
 ```

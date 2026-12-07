@@ -1,160 +1,148 @@
 ---
 title: Introduction
-description: Build modular, type-safe Bun applications with dependency injection, route validation, and direct access to Elysia.
+description: Learn AponiaJS step by step — modular TypeScript APIs on Bun with your choice of Elysia, Hono, or H3.
 ---
 
-AponiaJS is an experimental, Bun-first TypeScript application framework. It
-adds modules, decorated controllers, request parameter decorators, Standard
-Schema route validation, singleton dependency injection, explicit provider
-visibility, structured diagnostics, and a native Elysia integration.
-
-<Callout type="warning" title="Experimental software">
-  AponiaJS `0.6.0-alpha.18` is under active development and is not recommended
-  for production yet. The API is pre-1.0 and can change between releases. All
-  public packages publish to the npm `alpha` channel.
+<Callout type="info" title="AponiaJS 1.0.0">
+  All 39 publishable packages ship together on npm under `1.0.0` (`latest`).
+  Your modules, controllers, and services work the same way whether you run on
+  **Elysia**, **Hono**, or **H3**.
 </Callout>
 
-## Start here
+## Start in 60 seconds
 
-<Cards>
-  <Card
-    title="Create a project"
-    description="Generate a working Bun application with the Aponia CLI."
-    href="/docs/getting-started/create-a-project"
-  />
-  <Card
-    title="Add to an existing project"
-    description="Install the HTTP platform in a Bun project you already have."
-    href="/docs/getting-started/existing-project"
-  />
-</Cards>
-
-## Browse the documentation
-
-<Cards>
-  <Card
-    title="Essentials"
-    description="Modules, dependency injection, routing, validation, errors, lifecycle."
-    href="/docs/essentials"
-  />
-  <Card
-    title="Elysia platform"
-    description="Native access, plugin modules, typed context, Eden Treaty."
-    href="/docs/elysia"
-  />
-  <Card
-    title="Recipes"
-    description="Task-shaped walkthroughs that combine the essentials."
-    href="/docs/recipes"
-  />
-  <Card
-    title="Compare frameworks"
-    description="AponiaJS against NestJS, AdonisJS, Elysia, Express, Fastify, and Hono."
-    href="/docs/compare"
-  />
-  <Card
-    title="Migrate"
-    description="Move from NestJS, or adopt modules inside an Elysia application."
-    href="/docs/migration"
-  />
-  <Card
-    title="CLI"
-    description="Generate applications, resources, and components."
-    href="/docs/cli"
-  />
-  <Card
-    title="API reference"
-    description="Every public export in the alpha package surface."
-    href="/docs/api-reference"
-  />
-</Cards>
-
-## The application model
-
-```text
-main.ts
-  -> AponiaFactory.create(AppModule) or createNative(AppModule)
-  -> module graph validation
-  -> singleton provider construction
-  -> native plugin mounting and direct route registration
-  -> managed lifecycle or the composed Elysia application
-```
-
-A normal HTTP application installs `@aponiajs/common`,
-`@aponiajs/platform-elysia`, and the Elysia peer dependency. Most applications
-do not install `@aponiajs/core` directly.
+Create a working Bun API with one command:
 
 ```bash
-bun add @aponiajs/common@alpha @aponiajs/platform-elysia@alpha elysia@^1.4.29
+bun create aponia my-api
+cd my-api
+bun run dev
 ```
 
-```ts
-import { Controller, Get, Injectable, Module, Param } from "@aponiajs/common";
-import { AponiaFactory } from "@aponiajs/platform-elysia";
+Or add AponiaJS to an existing project (using **Elysia**, the default platform):
+
+```bash
+bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
+```
+
+```ts title="src/greeting/greeting.service.ts"
+import { Injectable } from "@aponiajs/common";
 
 @Injectable()
-class GreetingService {
+export class GreetingService {
   greet(name: string): string {
     return `Hello, ${name}!`;
   }
 }
+```
+
+```ts title="src/greeting/greeting.controller.ts"
+import { Controller, Get, Param } from "@aponiajs/common";
+import { GreetingService } from "./greeting.service.ts";
 
 @Controller("greetings")
-class GreetingController {
+export class GreetingController {
   constructor(private readonly greetings: GreetingService) {}
 
   @Get(":name")
-  getGreeting(@Param("name") name: string): string {
-    return this.greetings.greet(name);
+  getGreeting(@Param("name") name: string) {
+    return { message: this.greetings.greet(name) };
   }
 }
+```
+
+```ts title="src/app.module.ts"
+import { Module } from "@aponiajs/common";
+import { GreetingController } from "./greeting/greeting.controller.ts";
+import { GreetingService } from "./greeting/greeting.service.ts";
 
 @Module({
   controllers: [GreetingController],
   providers: [GreetingService],
 })
-class AppModule {}
+export class AppModule {}
+```
+
+```ts title="src/main.ts"
+import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { AppModule } from "./app.module.ts";
 
 const app = await AponiaFactory.create(AppModule);
 await app.listen(3000);
 ```
 
-## What is implemented
+## Choose your path
 
-- decorated modules, controllers, and the seven HTTP method decorators;
-- [request parameter decorators](/docs/essentials/request-parameters) for body,
-  query, params, headers, cookies, request, response settings, and context;
-- [Standard Schema](https://standardschema.dev) route validation — Zod,
-  ArkType, Valibot — plus platform-native TypeBox and Elysia `t` validators,
-  used raw or through named `@Validation()` model classes;
-- [WebSocket gateways](/docs/essentials/websockets) over the native
-  Elysia and Bun socket runtime;
-- [RFC 9457 Problem Details](/docs/essentials/errors) responses thrown with
-  `httpError` and `httpErrors`;
-- singleton class, value, factory, and alias providers with explicit tokens;
-- native Elysia plugin imports, including typed plugin context;
-- managed and native application bootstraps, including statically composed
-  Elysia route types for Eden Treaty;
-- bootstrap-compiled controller invokers and explicit Elysia AOT/precompile
-  policy;
-- structured system logging and the complete CLI schematic catalog.
+<Cards className="[&>[data-card]]:border-fd-primary/20 [&>[data-card]]:bg-fd-accent/45 [&>[data-card]:hover]:bg-fd-accent">
+  <Card
+    title="Learning path (16 short chapters)"
+    description="Best place to start: learn modules, DI, routes, validation, guards, and testing in order."
+    href="/docs/learn"
+  />
+  <Card
+    title="Pick a platform (Elysia, Hono, H3, Nitro)"
+    description="Understand the difference between HTTP platforms and Nitro/Serverless adapters in 30 seconds."
+    href="/docs/platforms"
+  />
+</Cards>
 
-## Documentation baseline
+## One codebase, your choice of platform
 
-These docs were reviewed against AponiaJS `0.6.0-alpha.18` on
-[`a3ab9ff`](https://github.com/aponiajs/aponiajs/tree/a3ab9ff2f7fdc5571a5f8134c3c1e5eb8eb7de30).
-Source code and package exports are authoritative when a pre-1.0 release differs
-from this site.
+You write your modules, controllers, and services **once** with
+`@aponiajs/common`, then pick the HTTP runtime that fits your project (Elysia is
+the default):
+
+| Package | Role | When to use it |
+| --- | --- | --- |
+| `@aponiajs/platform-elysia` | **HTTP platform (default)** | Best Bun integration, native Elysia plugins, and Eden Treaty types. |
+| `@aponiajs/platform-hono` | **HTTP platform** | You already use Hono middleware or want Hono's Web Standard router. |
+| `@aponiajs/platform-h3` | **HTTP platform** | You prefer UnJS / H3 or want to mount your app inside Nitro. |
+| `@aponiajs/nitro` / `@aponiajs/serverless` | **Delivery adapters** | Wrap an already-booted app for Nitro, Workers, or AWS Lambda. |
+
+See [HTTP platforms and adapters](/docs/platforms/adapters) for interactive tabs
+with copy-paste examples for every option.
+
+## Browse by topic
 
 <Cards>
   <Card
-    title="GitHub source"
-    description="Inspect the implementation, tests, examples, and roadmap."
-    href="https://github.com/aponiajs/aponiajs"
+    title="Build"
+    description="Dependency injection, guards, interceptors, config, file uploads, views, and testing."
+    href="/docs/build"
   />
   <Card
-    title="Version compatibility"
-    description="Check the documented Bun, Elysia, and package version contract."
-    href="/docs/project/version-compatibility"
+    title="Platforms"
+    description="Elysia, Hono, H3, Nitro, Serverless, WebSockets, and Eden Treaty."
+    href="/docs/platforms"
+  />
+  <Card
+    title="Services"
+    description="Auth, Drizzle database, queues, microservices, OpenAPI, GraphQL, MCP, and Devtools."
+    href="/docs/services"
+  />
+  <Card
+    title="Tooling & CLI"
+    description="Generate apps, modules, and REST resources with aponia CLI."
+    href="/docs/tooling"
+  />
+  <Card
+    title="Operations"
+    description="Production deployment, health probes, graceful drain, and AI agents."
+    href="/docs/operations"
+  />
+  <Card
+    title="Reference"
+    description="All 39 packages, API index, feature status, stability, and threat model."
+    href="/docs/reference"
+  />
+  <Card
+    title="Compare frameworks"
+    description="How AponiaJS compares with NestJS, AdonisJS, Elysia, Express, Fastify, and Hono."
+    href="/docs/compare"
+  />
+  <Card
+    title="Migrate"
+    description="Port from NestJS or adopt modules incrementally inside Elysia."
+    href="/docs/migration"
   />
 </Cards>

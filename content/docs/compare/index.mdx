@@ -14,12 +14,11 @@ keywords:
 faq:
   - question: Is AponiaJS an alternative to NestJS?
     answer: >-
-      It is a smaller one. AponiaJS reuses the NestJS structural vocabulary —
-      modules, decorated controllers, providers, constructor injection — but it
-      runs only on Bun through Elysia and it does not implement guards,
-      interceptors, pipes, exception filters, provider scopes, a testing module,
-      or OpenAPI generation. NestJS is production software; AponiaJS is
-      pre-1.0 alpha.
+      Yes, for Bun-first teams. AponiaJS uses the same structural vocabulary —
+      modules, decorated controllers, providers, constructor injection,
+      enhancers, lifecycle hooks, testing utilities, and OpenAPI — while running
+      on Bun with Elysia, Hono, or H3. NestJS targets Node.js with a much larger
+      third-party ecosystem.
   - question: How is AponiaJS different from AdonisJS?
     answer: >-
       AdonisJS is a full-stack Node.js framework that ships an ORM, validation,
@@ -41,26 +40,27 @@ faq:
       rather than a single ratio.
   - question: Can I use AponiaJS in production?
     answer: >-
-      Not yet. AponiaJS 0.6.0-alpha.18 is experimental pre-1.0 software with a
-      changing API. For a production workload today, choose NestJS, AdonisJS,
-      Fastify, or Hono, and revisit AponiaJS when it reaches a stable release.
+      AponiaJS 1.0.0 ships a SemVer-governed public API across 39 packages,
+      though its production track record is far younger than NestJS, AdonisJS,
+      Fastify, or Hono. Evaluate the support policy and threat model before
+      committing a critical workload.
 ---
 
 Every framework here is a reasonable choice for some project. These pages exist
-so you can tell quickly whether AponiaJS is the wrong tool for yours, which is
-the more common answer while it is pre-1.0.
+so you can tell quickly whether AponiaJS is the right tool for yours.
 
-<Callout type="warning" title="Read this before comparing anything">
-  AponiaJS `0.6.0-alpha.18` is experimental. NestJS, AdonisJS, Express,
-  Fastify, Hono, and Elysia are all stable, production-proven projects. If you
-  are shipping to users this quarter, pick one of them.
+<Callout type="info" title="Maturity and ecosystem context">
+  AponiaJS `1.0.0` ships a complete SemVer-governed surface, while NestJS,
+  AdonisJS, Express, Fastify, Hono, and Elysia have years of production mileage
+  and much larger third-party ecosystems. See
+  [Support and release lifetime](/docs/reference/support) before choosing.
 </Callout>
 
 ## Pick by what you need
 
 <FrameworkList
   items={[
-    { name: 'AponiaJS', runtime: 'Bun', bestFor: 'Modules, DI, and decorated controllers on Bun, when alpha software is acceptable.' },
+    { name: 'AponiaJS', stable: true, runtime: 'Bun', bestFor: 'Modules, DI, enhancers, and decorated controllers on Bun with Elysia, Hono, or H3.' },
     { name: 'NestJS', href: '/docs/compare/nestjs', stable: true, runtime: 'Node, Bun', bestFor: 'The same structure with a complete request pipeline, OpenAPI, and production maturity.' },
     { name: 'AdonisJS', href: '/docs/compare/adonisjs', stable: true, runtime: 'Node', bestFor: 'A whole product: ORM, auth, sessions, and views decided for you.' },
     { name: 'Elysia', href: '/docs/compare/elysia', stable: true, runtime: 'Bun', bestFor: 'The fastest path on Bun when one chained application file is still readable.' },
@@ -95,22 +95,21 @@ layer, the auth layer, and the directory structure. Express decides nothing.
 AponiaJS decides how code is organised and wired, and leaves storage, auth, and
 configuration entirely to you.
 
-**How much churn can you absorb?** Everything in the table above except
-AponiaJS has a stable major release and a migration guide culture. AponiaJS
-changes between alpha releases.
+**How mature is the ecosystem?** NestJS, AdonisJS, Express, Fastify, Hono, and
+Elysia all have years of production usage and large plugin ecosystems.
+AponiaJS `1.0.0` ships a SemVer-governed public API across 39 packages, with a
+younger real-world track record.
 
 ## Where AponiaJS actually fits
 
-A narrow band: you are already committed to Bun and Elysia, the single-file
-chained application has stopped scaling for your team, you want NestJS-style
-modules and constructor injection without the Node-shaped baggage, and you can
-tolerate alpha software.
+You are building on Bun and want NestJS-style modules, dependency injection,
+enhancers, and testing on top of Elysia, Hono, or H3 without Node-era tooling.
 
-Outside that band, one of the other five is the better answer, and these pages
-say so on each one.
+Outside that band, one of the other frameworks is often the better fit, and
+each page says so clearly.
 
 <Cards>
-  <Card title="Current limitations" description="Exactly what is not implemented yet." href="/docs/project/current-limitations" />
+  <Card title="Current limitations" description="Clear boundaries and deliberate non-goals in 1.0.0." href="/docs/project/current-limitations" />
   <Card title="Benchmark" description="The harness, the pinned versions, and the scope of every number." href="/docs/benchmark" />
   <Card title="Migrate" description="Step-by-step ports from NestJS and from Elysia." href="/docs/migration" />
 </Cards>

@@ -1,0 +1,181 @@
+---
+title: "HTTP Platforms and Delivery Adapters"
+description: "Write your modules and controllers once, then boot them on Elysia, Hono, H3, Nitro, or Serverless."
+---
+
+Every AponiaJS app is written the same way with `@aponiajs/common`. Your
+`@Module()`, `@Controller()`, `@Injectable()`, validation schemas, guards,
+interceptors, pipes, exception filters, and lifecycle hooks **never change** when
+you switch HTTP runtimes — only the `AponiaFactory` import in `src/main.ts`
+changes.
+
+## Quick overview
+
+- **HTTP platforms** (**Elysia**, **Hono**, **H3**): boot your module graph and run your routes directly on Bun.
+- **Delivery adapters** (**Nitro**, **Serverless**): wrap an already-booted app so it can run inside Nitro, Cloudflare Workers, Web Fetch, or AWS Lambda.
+
+## Boot the same app on any runtime
+
+<Tabs items={['Elysia (default)', 'Hono', 'H3', 'Nitro', 'Serverless']}>
+  <Tab value="Elysia (default)">
+    ```bash
+    bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4
+    ```
+
+    ```ts title="src/main.ts"
+    import { AponiaFactory } from "@aponiajs/platform-elysia";
+    import { AppModule } from "./app.module.ts";
+
+    const app = await AponiaFactory.create(AppModule);
+    await app.listen(3000);
+    ```
+
+    Use `AponiaFactory.createNative(AppModule)` when you want the composed native `Elysia` instance for [Eden Treaty](/docs/platforms/eden-treaty) or [native plugins](/docs/platforms/native-plugins).
+  </Tab>
+  <Tab value="Hono">
+    ```bash
+    bun add @aponiajs/common @aponiajs/platform-hono hono
+    ```
+
+    ```ts title="src/main.ts"
+    import { AponiaFactory } from "@aponiajs/platform-hono";
+    import { AppModule } from "./app.module.ts";
+
+    const app = await AponiaFactory.create(AppModule, { prefix: "/api" });
+    await app.listen(3000);
+    ```
+
+    Or embed Aponia inside an existing Hono router with `toHonoPlatformHandler(app)`:
+
+    ```ts title="src/server.ts"
+    import { Hono } from "hono";
+    import { logger } from "hono/logger";
+    import { AponiaFactory, toHonoPlatformHandler } from "@aponiajs/platform-hono";
+    import { AppModule } from "./app.module.ts";
+
+    const aponia = await AponiaFactory.create(AppModule);
+    const app = new Hono();
+    app.use("*", logger());
+    app.use("*", toHonoPlatformHandler(aponia));
+    app.get("/health", (c) => c.text("ok"));
+    ```
+
+    Unmatched routes continue down your Hono middleware chain instead of returning `404`. `AponiaFactory.createNative(AppModule)` returns the underlying `Hono` instance.
+  </Tab>
+  <Tab value="H3">
+    ```bash
+    bun add @aponiajs/common @aponiajs/platform-h3 h3
+    ```
+
+    ```ts title="src/main.ts"
+    import { AponiaFactory } from "@aponiajs/platform-h3";
+    import { AppModule } from "./app.module.ts";
+
+    const app = await AponiaFactory.create(AppModule, { prefix: "/api" });
+    await app.listen(3000);
+    ```
+
+    Or embed Aponia inside an existing H3 app with `toH3PlatformHandler(app)`:
+
+    ```ts title="src/server.ts"
+    import { H3 } from "h3";
+    import { AponiaFactory, toH3PlatformHandler } from "@aponiajs/platform-h3";
+    import { AppModule } from "./app.module.ts";
+
+    const aponia = await AponiaFactory.create(AppModule);
+    const app = new H3();
+    app.use("*", toH3PlatformHandler(aponia));
+    app.get("/health", () => "ok");
+    ```
+
+    `AponiaFactory.createNative(AppModule)` returns the underlying `H3` instance.
+  </Tab>
+  <Tab value="Nitro">
+    Nitro owns its own server, so boot on a platform first (H3 is the natural fit) and export `toNitroHandler(application)` from your Nitro route:
+
+    ```bash
+    bun add @aponiajs/common @aponiajs/platform-h3 h3 @aponiajs/nitro
+    ```
+
+    ```ts title="server/routes/[...all].ts"
+    import { AponiaFactory } from "@aponiajs/platform-h3";
+    import { toNitroHandler } from "@aponiajs/nitro";
+    import { AppModule } from "../../app.module.ts";
+
+    const application = await AponiaFactory.create(AppModule, { logger: false });
+    export default toNitroHandler(application);
+    ```
+
+    `@aponiajs/nitro` is marked experimental while Nitro 3 is an RC.
+  </Tab>
+  <Tab value="Serverless">
+    Boot your app on any platform without calling `listen()`, then wrap it with `@aponiajs/serverless`:
+
+    ```bash
+    bun add @aponiajs/common @aponiajs/platform-elysia elysia@2.0.0-rc.4 @aponiajs/serverless
+    ```
+
+    ```ts title="worker.ts"
+    import { AponiaFactory } from "@aponiajs/platform-elysia";
+    import { toFetchHandler, createLambdaHandler } from "@aponiajs/serverless";
+    import { AppModule } from "./app.module.ts";
+
+    const application = await AponiaFactory.create(AppModule, { logger: ["error", "warn"] });
+
+    // Web Fetch runtimes (Cloudflare Workers, Deno, Bun)
+    export default { fetch: toFetchHandler(application) };
+
+    // Or AWS Lambda (API Gateway v1/v2)
+    export const handler = createLambdaHandler(application);
+    ```
+  </Tab>
+</Tabs>
+
+## Shared application contract
+
+Whether you use Elysia, Hono, or H3, `AponiaFactory.create(...)` returns the
+same `AponiaApplicationContract`:
+
+- **Lifecycle & handling**: `handle`, `tryHandle`, `listen`, `getUrl`, `get`, `getHttpAdapter`, `getHttpServer`, `close`, `init`
+- **Global setup**: `useGlobalGuards`, `useGlobalInterceptors`, `useGlobalPipes`, `useGlobalFilters`, `enableCors`, `useSecurityHeaders`, `setGlobalPrefix`, `enableVersioning`, `enableShutdownHooks`, `useLogger`, `flushLogs`
+
+### Response policies
+
+Four response policies apply identically at the request boundary on every
+platform:
+
+```ts
+const application = await AponiaFactory.create(AppModule, {
+  cors: { origin: "https://app.example", credentials: true },
+  securityHeaders: true,
+  etag: true,
+  compression: { threshold: 1024 },
+});
+```
+
+| Option | What it does |
+| --- | --- |
+| `cors` | Answers preflight requests before routing and attaches CORS headers. |
+| `securityHeaders` | Adds framework defaults (`nosniff`, `SAMEORIGIN`, HSTS, etc.); pass an object to customize or `false` per field to disable. |
+| `etag` | Generates a weak SHA-1 `ETag` and answers matching `if-none-match` requests with `304`. |
+| `compression` | Gzips text-like responses above `threshold` when the client sends `Accept-Encoding: gzip`. |
+
+### Static fast-dispatch (`fastDispatch`)
+
+All three platforms enable `O(1)` static fast-dispatch by default
+(`fastDispatch: true`) for eligible zero-argument static routes when no
+middleware, HTTP policies, request hooks, versioning, request context, static
+assets, native plugins, or global pipes interfere. Pass `fastDispatch: false` to
+opt out and route every request through the underlying router.
+
+## Architecture under the hood
+
+The three platform packages are independent — none depends on another, and all
+share descriptor lowering, validation, parameter binding, enhancer ordering,
+pipes, filters, and lifecycle from `@aponiajs/common` and `@aponiajs/core`:
+
+- **Kernel hosts (`KernelAdapter`)**: Hono and H3 lower the module graph through `createPlatformFactory` and register routes on their own routers.
+- **Application adapter (`ApplicationAdapter`)**: Elysia keeps its native executor so `HandlerContext` and Eden Treaty route type inference work end to end.
+- **Delivery adapters**: `@aponiajs/nitro` and `@aponiajs/serverless` translate incoming runtime envelopes to `application.handle(...)` without adding a second DI container or router.
+
+See [Platform parity](/docs/platforms/platform-parity) for the full feature-by-feature matrix.

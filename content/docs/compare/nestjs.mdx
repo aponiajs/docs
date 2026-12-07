@@ -12,11 +12,10 @@ keywords:
 faq:
   - question: Can I run NestJS on Bun instead of using AponiaJS?
     answer: >-
-      Often yes. NestJS runs on Bun for many applications, and if your code
-      depends on guards, interceptors, exception filters, provider scopes, or
-      the testing module, that is the right path — AponiaJS does not implement
-      any of them. AponiaJS is worth considering when you want the Elysia
-      request engine and Eden Treaty types underneath a Nest-shaped codebase.
+      Often yes. NestJS runs on Bun for many applications and has a huge
+      third-party Node ecosystem. Choose AponiaJS when you want a Bun-first
+      runtime on Elysia, Hono, or H3 with startup-resolved singletons,
+      Standard Schema validation, and Eden Treaty types.
   - question: Is AponiaJS a fork of NestJS?
     answer: >-
       No. It is an independent implementation that borrows naming so the
@@ -33,48 +32,52 @@ NestJS is the reference point for this project, so the honest comparison is
 mostly a list of what NestJS has and AponiaJS does not.
 
 <Verdict>
-  Use **NestJS** unless you have already committed to Bun and Elysia. It does
-  everything AponiaJS does, plus the entire request pipeline, and it is stable.
-  AponiaJS is worth a look when you want that structure on Bun and can live
-  with alpha software.
+  Use **NestJS** if you target Node.js or depend on Express/Fastify middleware
+  and Nest's mature third-party ecosystem. Use **AponiaJS** when you are building
+  on Bun and want Nest-shaped modules, DI, enhancers, and testing running directly
+  on Elysia, Hono, or H3.
 </Verdict>
 
 ## At a glance
 
 <CompareMatrix
-  a="AponiaJS 0.6.0-alpha.18"
+  a="AponiaJS 1.0.0"
   b="NestJS"
   rows={[
     { feature: 'Runtime', a: { status: 'partial', text: 'Bun only' }, b: { status: 'yes', text: 'Node, and Bun in practice' } },
-    { feature: 'HTTP platform', a: { status: 'partial', text: 'Elysia only' }, b: { status: 'yes', text: 'Express or Fastify adapter' } },
-    { feature: 'Maturity', a: { status: 'no', text: 'Alpha, API changes between releases' }, b: { status: 'yes', text: 'Stable, years of production use' } },
+    { feature: 'HTTP platform', a: { status: 'yes', text: 'Elysia, Hono, or H3' }, b: { status: 'yes', text: 'Express or Fastify adapter' } },
+    { feature: 'Maturity', a: { status: 'partial', text: '1.0.0 SemVer; newer ecosystem' }, b: { status: 'yes', text: 'Stable, years of production use' } },
     { feature: 'Modules and imports', a: { status: 'yes', text: 'Implemented' }, b: { status: 'yes', text: 'Implemented' } },
-    { feature: 'Constructor injection', a: { status: 'partial', text: 'Implemented, singleton only' }, b: { status: 'yes', text: 'Request and transient scopes too' } },
+    { feature: 'Constructor injection', a: { status: 'yes', text: 'Singleton, request, and transient scopes' }, b: { status: 'yes', text: 'Singleton, request, and transient scopes' } },
     { feature: 'Controllers and decorators', a: { status: 'yes', text: 'All seven methods, whole and named parameters' }, b: { status: 'yes', text: 'Implemented' } },
-    { feature: 'Validation', a: { status: 'yes', text: 'Route schemas and @Validation() models' }, b: { status: 'yes', text: 'ValidationPipe with class-validator' } },
-    { feature: 'Guards, interceptors, pipes, filters', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: 'Implemented' } },
-    { feature: 'Lifecycle hooks', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: 'OnModuleInit, OnApplicationShutdown, others' } },
-    { feature: 'Testing module and overrides', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: 'Implemented' } },
-    { feature: 'OpenAPI, microservices, GraphQL, queues', a: { status: 'no', text: 'Not implemented' }, b: { status: 'yes', text: 'First-party packages' } },
-    { feature: 'Typed HTTP client', a: { status: 'partial', text: 'Eden Treaty from native routes' }, b: { status: 'partial', text: 'Generated from OpenAPI, or manual' } },
+    { feature: 'Validation', a: { status: 'yes', text: 'Standard Schema, TypeBox, and @Validation() models' }, b: { status: 'yes', text: 'ValidationPipe with class-validator' } },
+    { feature: 'Guards, interceptors, pipes, filters', a: { status: 'yes', text: 'Implemented (@UseGuards, @UseInterceptors, etc.)' }, b: { status: 'yes', text: 'Implemented' } },
+    { feature: 'Lifecycle hooks', a: { status: 'yes', text: 'OnModuleInit, OnApplicationShutdown, others' }, b: { status: 'yes', text: 'OnModuleInit, OnApplicationShutdown, others' } },
+    { feature: 'Testing module and overrides', a: { status: 'yes', text: 'Implemented (@aponiajs/testing)' }, b: { status: 'yes', text: 'Implemented' } },
+    { feature: 'OpenAPI, microservices, GraphQL, queues', a: { status: 'yes', text: 'First-party @aponiajs/* packages' }, b: { status: 'yes', text: 'First-party packages' } },
+    { feature: 'Typed HTTP client', a: { status: 'partial', text: 'Eden Treaty from composed Elysia routes' }, b: { status: 'partial', text: 'Generated from OpenAPI, or manual' } },
   ]}
 />
 
 ## The code looks familiar
 
-```ts
-import { Body, Controller, Get, Injectable, Module, Param, Post } from "@aponiajs/common";
-import { AponiaFactory } from "@aponiajs/platform-elysia";
+```ts title="src/users/user.service.ts"
+import { Injectable } from "@aponiajs/common";
 
 @Injectable()
-class UserService {
+export class UserService {
   findOne(id: string) {
     return { id };
   }
 }
+```
+
+```ts title="src/users/user.controller.ts"
+import { Controller, Get, Param } from "@aponiajs/common";
+import { UserService } from "./user.service.ts";
 
 @Controller("users")
-class UserController {
+export class UserController {
   constructor(private readonly users: UserService) {}
 
   @Get(":id")
@@ -82,29 +85,42 @@ class UserController {
     return this.users.findOne(id);
   }
 }
+```
+
+```ts title="src/app.module.ts"
+import { Module } from "@aponiajs/common";
+import { UserController } from "./users/user.controller.ts";
+import { UserService } from "./users/user.service.ts";
 
 @Module({ controllers: [UserController], providers: [UserService] })
-class AppModule {}
+export class AppModule {}
+```
+
+```ts title="src/main.ts"
+import { AponiaFactory } from "@aponiajs/platform-elysia";
+import { AppModule } from "./app.module.ts";
 
 const app = await AponiaFactory.create(AppModule);
 await app.listen(3000);
 ```
 
-Anyone who has written NestJS can read that. The differences start one layer
-down.
+Anyone who has written NestJS can read that immediately — each service,
+controller, module, and entrypoint lives in its own file. The differences start
+one layer down.
 
-### `@Injectable()` carries less meaning
+### Scopes default to startup singletons
 
-In AponiaJS the decorator exists so TypeScript emits constructor parameter
-types for the container. It does not attach scope metadata, because there are
-no scopes — every provider is a singleton constructed once at startup. See
-[providers](/docs/essentials/providers).
+In AponiaJS `1.0.0`, providers default to `Scope.DEFAULT` (constructed once at
+startup so request-path lookups stay zero-cost), while `Scope.REQUEST` and
+`Scope.TRANSIENT` are also supported when needed. See
+[Dependency injection](/docs/build/dependency-injection).
 
-### Validation is a schema, not a pipe
+### Validation is schema-first (with pipes available)
 
-There is no `ValidationPipe`, no `class-validator`, and no
-`class-transformer`. A schema goes on the route decorator and a rejected
-request is answered before the handler runs:
+You do not need `class-validator` or `class-transformer`: pass any
+[Standard Schema](https://standardschema.dev) validator (Zod, ArkType, Valibot),
+TypeBox, or Elysia's `t` directly to the route decorator, or use `@Validation()`
+model classes:
 
 ```ts
 const createUser = { body: z.object({ name: z.string().min(2) }) };
@@ -115,18 +131,14 @@ create(@Body() body: z.infer<(typeof createUser)["body"]>) {
 }
 ```
 
-Any [Standard Schema](https://standardschema.dev) validator works — Zod,
-ArkType, Valibot — alongside TypeBox and Elysia's `t`. Details in
-[validation](/docs/essentials/validation).
+Details in [validation](/docs/essentials/validation).
 
-### There is no request pipeline to hook into
+### Execution enhancers compile to the platform
 
-This is the largest gap. NestJS gives you four extension points around a
-handler; AponiaJS gives you none of them yet. Cross-cutting behaviour is
-written as Elysia hooks instead, through
-[native access](/docs/elysia/native-access) or a
-[plugin module](/docs/elysia/plugin-modules). That works, but it is Elysia's
-model, not Nest's, and it does not participate in the module graph.
+Guards (`@UseGuards`), interceptors (`@UseInterceptors`), pipes (`@UsePipes`),
+and exception filters (`@UseFilters`) are supported and compiled into the route
+pipeline without wrapping every handler in Express-style middleware closures.
+See [Execution enhancers](/docs/build/enhancers).
 
 ### Errors are Problem Details
 
@@ -139,28 +151,29 @@ See [errors](/docs/essentials/errors).
 <ChoiceCards>
 <Choice title="Choose NestJS when">
 
-- you are shipping to production;
-- you need guards, interceptors, pipes, or exception filters;
-- you deploy to Node, or to a platform that does not run Bun;
-- you want OpenAPI documents generated from decorators;
-- you need microservices, GraphQL, queues, scheduling, or caching packages;
-- you want a testing module with provider overrides;
-- you are hiring, and Nest experience is a common line on a CV.
+- you deploy to Node.js or need Express/Fastify MVC adapter compatibility;
+- you rely on Nest's mature third-party ecosystem and years of production mileage;
+- you use `class-validator` / `class-transformer` DTO conventions across your team;
+- you need built-in `passport` integrations or Socket.IO room/namespace semantics.
 
 </Choice>
 <Choice title="Choose AponiaJS when" tone="aponia">
 
-- Bun is already the runtime and Elysia is already the server;
-- module boundaries and constructor injection are what you miss from Nest, not
-  the request pipeline;
-- you want Eden Treaty end-to-end types rather than a generated OpenAPI client;
-- alpha software is acceptable for this codebase.
+- Bun is your primary runtime and you want Elysia, Hono, or H3 underneath;
+- you want Nest-shaped modules, DI, enhancers, and testing (`@aponiajs/testing`)
+  with startup-resolved singletons and `fastDispatch`;
+- you want schema-first Standard Schema / TypeBox validation and Eden Treaty
+  end-to-end types;
+- you want first-party Bun packages for auth, Drizzle, queues, OpenAPI, MCP,
+  and Prometheus/OpenTelemetry.
 
 </Choice>
 </ChoiceCards>
 
 <Callout type="info" title="Porting an existing Nest application">
-  [From NestJS](/docs/migration/from-nestjs) has the concept-by-concept
-  mapping, and [current limitations](/docs/project/current-limitations) lists
-  every runtime feature that is still missing.
+  [From NestJS](/docs/migration/from-nestjs) and
+  [Migrating from NestJS](/docs/build/migrating-from-nest) have the
+  concept-by-concept mapping, and
+  [current limitations](/docs/project/current-limitations) lists every
+  deliberate boundary.
 </Callout>

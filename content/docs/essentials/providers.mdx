@@ -6,16 +6,21 @@ description: Construct singleton class, value, factory, and alias providers.
 A class listed in `providers` becomes a class provider. Constructor parameter
 types are read from TypeScript decorator metadata.
 
-```ts
-import { Injectable, Module } from "@aponiajs/common";
+```ts title="src/greeting/greeting.service.ts"
+import { Injectable } from "@aponiajs/common";
 
 @Injectable()
-class GreetingService {}
+export class GreetingService {}
+```
+
+```ts title="src/greeting/greeting.module.ts"
+import { Module } from "@aponiajs/common";
+import { GreetingService } from "./greeting.service.ts";
 
 @Module({
   providers: [GreetingService],
 })
-class GreetingModule {}
+export class GreetingModule {}
 ```
 
 `@Injectable()` currently acts as an authoring marker. Constructor resolution is
@@ -54,9 +59,10 @@ token twice — including through an alias — fails with `DUPLICATE_PROVIDER`.
 | Class | `provideClass()` | Constructs a class from explicit dependencies. |
 | Alias | `provideAlias()` | Resolves the existing token instance. |
 
-<Callout type="warning" title="Singleton and synchronous only">
-  `ProviderScope` currently contains only `singleton`. Async factories,
-  request/transient scopes, and lifecycle hooks are not implemented.
+<Callout type="info" title="Scopes and async factories in 1.0.0">
+  Providers default to `Scope.DEFAULT` (singleton, constructed once at startup).
+  `Scope.REQUEST`, `Scope.TRANSIENT`, async `useFactory`, and lifecycle hooks
+  are also supported — see [Dependency injection](/docs/build/dependency-injection).
 </Callout>
 
 Providers are initialized eagerly during `AponiaFactory.create()` and cached by
