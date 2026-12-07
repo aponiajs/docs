@@ -5,14 +5,14 @@
   "scripts": {
     "build": "next build --webpack",
     "dev": "next dev",
-    "start": "wrangler pages dev out",
+    "start": "bunx serve out",
     "types:check": "next typegen && fumadocs-mdx && tsc --noEmit",
     "postinstall": "fumadocs-mdx",
     "lint": "oxlint",
     "docs:check": "bun scripts/check-docs.mjs",
     "seo:check": "bun scripts/check-seo.mjs",
     "preview": "bun run build && bun run start",
-    "deploy": "bun scripts/require-site-url.mjs && bun run build && bun run seo:check && wrangler pages deploy out --project-name=docs"
+    "deploy": "bun scripts/require-site-url.mjs && bun run build && bun run seo:check && bunx vercel deploy --prod"
   },
   "dependencies": {
     "cnfast": "^0.0.8",
@@ -35,7 +35,6 @@
     "oxlint": "^1.74.0",
     "postcss": "^8.5.21",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.114.0"
+    "typescript": "^6.0.3"
   }
 }

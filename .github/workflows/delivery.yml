@@ -16,12 +16,15 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy Cloudflare Pages production
+    name: Deploy Vercel production
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
     env:
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
     steps:
       - name: Checkout repository
@@ -44,16 +47,19 @@ jobs:
       - name: Check types
         run: bun run types:check
 
-      - name: Build static Pages application
+      - name: Check documentation integrity
+        run: bun run docs:check
+
+      - name: Build static site
         run: bun run build
 
       - name: Check SEO and AI discovery output
         run: bun run seo:check
 
-      - name: Verify Pages output
+      - name: Verify build output
         run: |
           test -f out/index.html
-          test -f out/_headers
+          test -f vercel.json
           test -f out/robots.txt
           test -f out/sitemap.xml
           test -f out/llms.txt
@@ -62,18 +68,20 @@ jobs:
       - name: Upload production artifact
         uses: actions/upload-artifact@v4
         with:
-          name: aponiajs-docs-pages-${{ github.sha }}
+          name: aponiajs-docs-vercel-${{ github.sha }}
           path: out
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
 
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          wranglerVersion: '4.114.0'
-          command: pages deploy out --project-name=docs --branch=main
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        run: |
+          bunx vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          bunx vercel build --prod --token="$VERCEL_TOKEN"
+          bunx vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      - name: Note Vercel Git integration
+        if: env.VERCEL_TOKEN == '' || env.VERCEL_ORG_ID == '' || env.VERCEL_PROJECT_ID == ''
+        run: |
+          echo "::notice::Build and SEO verification passed. Connect this repository in the Vercel dashboard (or add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID secrets) to trigger production deploys."

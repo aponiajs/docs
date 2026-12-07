@@ -2,9 +2,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const outputDirectory = resolve('out');
+const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 const configuredSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.CF_PAGES_URL ??
+  (vercelSiteUrl ? `https://${vercelSiteUrl}` : undefined) ??
   'http://localhost:3000';
 const siteUrl = new URL(configuredSiteUrl);
 const baseUrl = siteUrl.toString().replace(/\/$/, '');

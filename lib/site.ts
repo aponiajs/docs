@@ -1,7 +1,8 @@
 import { brand } from './brand';
 
+const vercelSiteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 const configuredSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? process.env.CF_PAGES_URL;
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelSiteUrl ? `https://${vercelSiteUrl}` : undefined);
 
 const siteUrl = new URL(configuredSiteUrl ?? 'http://localhost:3000');
 const socialImage =

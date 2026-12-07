@@ -1,7 +1,7 @@
 # AponiaJS documentation site
 
 Source for the AponiaJS website: the landing page and the documentation set. Built with Next.js and fumadocs, rendered as a
-static export, deployed to Cloudflare Pages.
+static export, deployed to Vercel.
 
 ## Stack
 
@@ -11,7 +11,7 @@ static export, deployed to Cloudflare Pages.
 | Content | fumadocs-mdx, MDX under `content/docs` |
 | Styling | Tailwind CSS v4 with tokens declared in `@theme` |
 | Runtime | Bun |
-| Hosting | Cloudflare Pages via wrangler |
+| Hosting | Vercel (`vercel.json`) |
 
 ## Getting started
 
@@ -35,12 +35,12 @@ bun run start
 | --- | --- |
 | `bun run dev` | Development server |
 | `bun run build` | Static export into `out/` |
-| `bun run start` | Serve the export through wrangler |
+| `bun run start` | Serve the `out/` static export locally |
 | `bun run lint` | oxlint |
-| `bun run types:check` | fumadocs codegen, route typegen, `tsc --noEmit` |
+| `bun run types:check` | route typegen, fumadocs codegen, `tsc --noEmit` |
 | `bun run docs:check` | Documentation integrity: pages, navigation, links |
 | `bun run seo:check` | Canonical URLs, OG and Twitter tags, robots, sitemap, llms files |
-| `bun run deploy` | Build, verify SEO output, publish to Cloudflare Pages |
+| `bun run deploy` | Build, verify SEO output, publish to Vercel |
 
 Run `lint`, `types:check`, `docs:check`, and `seo:check` before opening a pull
 request. `seo:check` reads the built `out/` directory, so build first.
@@ -64,7 +64,6 @@ Lilex sets code and technical labels. Font licenses are in `public/fonts/`.
 Shared tokens live in `app/global.css`. Components consume them through
 Tailwind utilities such as `bg-paper`, `border-rule`, `font-serif`, and
 `dark:bg-night`. The documentation also uses Fumadocs theme variables.
-Compile the component preview stylesheet with `bun .design-sync/build-css.mjs`.
 
 ## Repository layout
 

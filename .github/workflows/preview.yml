@@ -1,4 +1,4 @@
-name: Cloudflare Pages Preview
+name: Vercel Preview
 
 on:
   pull_request:
@@ -14,20 +14,21 @@ permissions:
   deployments: write
 
 concurrency:
-  group: pages-preview-${{ github.event.pull_request.number }}
+  group: vercel-preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   deploy-preview:
-    name: Deploy Cloudflare Pages preview
+    name: Deploy Vercel preview
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: preview
     env:
-      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://docs.pages.dev' }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://aponiajs.com' }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
     steps:
       - name: Checkout pull request
@@ -41,23 +42,20 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build static Pages application
+      - name: Build static site
         run: bun run build
 
       - name: Check SEO and AI discovery output
         run: bun run seo:check
 
-      - name: Deploy preview to Cloudflare Pages
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          wranglerVersion: '4.114.0'
-          command: pages deploy out --project-name=docs --branch=${{ github.head_ref }}
-
-      - name: Report missing Cloudflare credentials
-        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+      - name: Deploy preview to Vercel
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
         run: |
-          echo "::warning::Preview build passed, but deployment was skipped. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable Cloudflare Pages previews."
+          bunx vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          bunx vercel build --token="$VERCEL_TOKEN"
+          bunx vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+
+      - name: Note Vercel Git integration
+        if: env.VERCEL_TOKEN == '' || env.VERCEL_ORG_ID == '' || env.VERCEL_PROJECT_ID == ''
+        run: |
+          echo "::notice::Preview build passed. Connect the Vercel GitHub integration (or add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID secrets) to enable CLI preview deployments."

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/llms.mdx/(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/api/search",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/docs/concepts/application-bootstrap", "destination": "/docs/essentials/bootstrap", "statusCode": 301 },
+    { "source": "/docs/concepts/modules", "destination": "/docs/essentials/modules", "statusCode": 301 },
+    { "source": "/docs/concepts/controllers-and-routes", "destination": "/docs/essentials/controllers", "statusCode": 301 },
+    { "source": "/docs/concepts/request-parameters", "destination": "/docs/essentials/request-parameters", "statusCode": 301 },
+    { "source": "/docs/concepts/route-validation", "destination": "/docs/essentials/validation", "statusCode": 301 },
+    { "source": "/docs/concepts/websocket-gateways", "destination": "/docs/essentials/websockets", "statusCode": 301 },
+    { "source": "/docs/concepts/providers-and-di", "destination": "/docs/essentials/providers", "statusCode": 301 },
+    { "source": "/docs/concepts/tokens-and-injection", "destination": "/docs/essentials/tokens", "statusCode": 301 },
+    { "source": "/docs/concepts/visibility-and-exports", "destination": "/docs/essentials/visibility", "statusCode": 301 },
+    { "source": "/docs/concepts/dynamic-modules", "destination": "/docs/essentials/dynamic-modules", "statusCode": 301 },
+    { "source": "/docs/concepts", "destination": "/docs/essentials", "statusCode": 301 },
+    { "source": "/docs/guides/http-errors", "destination": "/docs/essentials/errors", "statusCode": 301 },
+    { "source": "/docs/guides/logging", "destination": "/docs/essentials/logging", "statusCode": 301 },
+    { "source": "/docs/guides/application-lifecycle", "destination": "/docs/essentials/lifecycle", "statusCode": 301 },
+    { "source": "/docs/guides/native-elysia-access", "destination": "/docs/elysia/native-access", "statusCode": 301 },
+    { "source": "/docs/guides/elysia-plugin-modules", "destination": "/docs/elysia/plugin-modules", "statusCode": 301 },
+    { "source": "/docs/guides/plugin-context-types", "destination": "/docs/elysia/plugin-context", "statusCode": 301 },
+    { "source": "/docs/guides/eden-treaty", "destination": "/docs/elysia/eden-treaty", "statusCode": 301 },
+    { "source": "/docs/guides/low-level-descriptors", "destination": "/docs/elysia/descriptors", "statusCode": 301 },
+    { "source": "/docs/guides/in-process-requests", "destination": "/docs/elysia/in-process-requests", "statusCode": 301 },
+    { "source": "/docs/guides", "destination": "/docs/elysia", "statusCode": 301 },
+    { "source": "/docs/migration/current-limitations", "destination": "/docs/project/current-limitations", "statusCode": 301 },
+    { "source": "/docs/migration/version-compatibility", "destination": "/docs/project/version-compatibility", "statusCode": 301 },
+    { "source": "/docs/migration/troubleshooting", "destination": "/docs/getting-started/troubleshooting", "statusCode": 301 }
+  ]
+}
